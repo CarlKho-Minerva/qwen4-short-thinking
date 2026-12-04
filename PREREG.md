@@ -101,3 +101,12 @@ choice below was made on the dev set only (files `exploratory_*`, `out/blend`, `
    dev but dropped AIME accuracy to 68%; it is not tested on the locked set.
 
 Everything above this amendment is unchanged.
+
+## Amendment 2 (2026-12-04, 14:02 PT)
+
+Written before any test-set generation from the ours-uncensored arm; no sealed output has been opened.
+**ours-uncensored** = ours-concise (adapter B at 1.25x) + OpenUncensored's refusal edit at five-sixths of its
+published strength (s = 1.25 where they use 1.5). Chosen on the larger dev subset and the 100 dev refusal prompts,
+against base at high: adapter 1.25x with the edit at 5/6 cut mean thinking 39% with accuracy -0.1 points and 3% dev
+refusals (base 100%); adapter 1.5x with the edit at full strength 42%, -2.2 points, 1%; adapter 1.5x with 5/6
+36%, -3.3 points, 2%. The full-strength edit alone cost about 4 points on AIME on dev.
