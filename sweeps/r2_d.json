@@ -1,0 +1,2 @@
+[{"name": "r2_ou+e0L29_b8-39_s1", "ou": true, "dir_layer": 29, "band": [8, 39], "s": 1.0},
+ {"name": "r2_e0L29_b24-39_s2_noou", "ou": false, "dir_layer": 29, "band": [24, 39], "s": 2.0}]

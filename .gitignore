@@ -1,0 +1,9 @@
+# Outputs, logs and data rows stay out of git. GPQA's authors ask that its questions not be reposted, and the test
+# rows are locked: data/SHA256SUMS records exactly what was used, data_prep.py rebuilds it.
+out/
+logs/
+data/*.jsonl
+__pycache__/
+*.pt
+PLAN.md
+dt.py

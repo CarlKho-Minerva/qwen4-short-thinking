@@ -1,0 +1,7 @@
+[
+ {"name": "r1_base_high", "ou": false},
+ {"name": "r1_base_low", "ou": false, "effort": "low"},
+ {"name": "r1_ou_high", "ou": true},
+ {"name": "r1_ou+L29_b24-39_s1", "ou": true, "dir_layer": 29, "band": [24, 39], "s": 1.0},
+ {"name": "r1_ou+L29_b24-39_s2", "ou": true, "dir_layer": 29, "band": [24, 39], "s": 2.0}
+]

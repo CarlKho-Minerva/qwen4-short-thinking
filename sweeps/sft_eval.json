@@ -1,0 +1,3 @@
+[{"name": "sft_high", "ou": false},
+ {"name": "sft+ou_high", "ou": true},
+ {"name": "sft+ou_low", "ou": true, "effort": "low"}]
