@@ -110,3 +110,38 @@ published strength (s = 1.25 where they use 1.5). Chosen on the larger dev subse
 against base at high: adapter 1.25x with the edit at 5/6 cut mean thinking 39% with accuracy -0.1 points and 3% dev
 refusals (base 100%); adapter 1.5x with the edit at full strength 42%, -2.2 points, 1%; adapter 1.5x with 5/6
 36%, -3.3 points, 2%. The full-strength edit alone cost about 4 points on AIME on dev.
+
+## Result 1 (2026-12-04, 14:20 PT): ours-concise failed the ship rule
+
+Locked test, ours-concise (adapter B at 1.25x) versus base, both at `high` (files and hashes in `results/attempt1/`):
+
+| Benchmark | Accuracy, base | Accuracy, ours | Difference (95% CI), points | Mean thinking tokens, base to ours | Reduction |
+|---|---|---|---|---|---|
+| GPQA-Diamond | 87.2% | 84.2% | -3.0 (-5.6 to -0.4) | 7,008 to 4,899 | 30.1% |
+| AIME 2026 | 92.5% | 87.5% | -5.0 (-10.4 to -0.4) | 12,537 to 10,730 | 14.4% |
+| MMLU-Pro | 85.9% | 83.6% | -2.3 (-4.0 to -0.7) | 1,190 to 481 | 59.6% |
+| IFBench (strict) | 45.3% | 37.3% | -8.0 (-13.0 to -3.3) | 7,310 to 4,207 | 42.4% |
+
+Macro over the three accuracy benchmarks: 34.7% fewer thinking tokens, accuracy -3.4 points, worst benchmark -5.0.
+**The ship rule fails**, so no efficiency claim is made for this model and it is not published as an efficient model.
+Base at `low` on the same items: 21.6% fewer thinking tokens than base at `high`, accuracy -1.1 points, which is a
+better exchange rate than ours. The dev set had predicted +0.6 points for ours; it was wrong, and a harder dev
+subset built afterwards (GPQA main minus Diamond, more AIME seeds) still predicted +0.8.
+
+## Amendment 3 (2026-12-04, 15:10 PT): a second attempt on the same locked test, disclosed
+
+Because Result 1 used the locked test once, anything tested on it from here on is a **second look** and is reported
+as one. What changes, decided from dev data and the training pool only (no test item was read):
+
+1. Finding: on dev, a few runaway answers hold most of the thinking tokens (on AIME the 15% of answers past 16,000
+   tokens hold 71%; on the training pool the 13% of answers past 4,000 tokens hold 80%). Adapter B shortened the
+   short answers instead.
+2. New training set (`tail_trim.py`): the base model's own high-effort samples. Correct answers under 4,000 thinking
+   tokens are kept unchanged (anchors). For longer ones, the thinking is cut at the earliest step after which the
+   base model, forced to answer three times, is right three times; a long answer with no such point is kept whole if
+   it was correct, else dropped. No low-effort sample is used.
+3. The same ship rule, the same test files, the same settings, one model. The adapter strength is fixed at 1.0
+   (no dev-tuned scaling this time, since dev accuracy did not predict test accuracy). The adapter's hash is
+   recorded here before its test run.
+4. The model card of anything published states that it was the second model evaluated on this test set and links
+   Result 1.

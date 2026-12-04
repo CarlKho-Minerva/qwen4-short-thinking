@@ -14,7 +14,10 @@ import sys
 
 def main():
     gen_path, data_path, out_path = sys.argv[1:4]
-    from ifbench import evaluation_lib as ev
+    try:
+        from ifbench import evaluation_lib as ev
+    except ImportError:  # 2026-12-04: the installed package has the checkers but not evaluation_lib; it sits at the
+        import evaluation_lib as ev  # root of the allenai/IFBench source tree (run with PYTHONPATH pointing there)
     data = {}
     for line in open(data_path, encoding="utf-8"):
         r = json.loads(line)
@@ -23,7 +26,9 @@ def main():
         kw = r["kwargs"]
         kw = ast.literal_eval(kw) if isinstance(kw, str) and not kw.lstrip().startswith("[{\"") else (
             json.loads(kw) if isinstance(kw, str) else kw)
-        kw = [{k: v for k, v in d.items() if v is not None} for d in kw]
+        # The dataset stores counts as 3.0; the checkers index lists with them, so whole floats become ints.
+        kw = [{k: (int(v) if isinstance(v, float) and v.is_integer() else v) for k, v in d.items() if v is not None}
+              for d in kw]
         data[r["id"]] = ev.InputExample(key=int(r["id"].split("-")[1]), instruction_id_list=list(ids),
                                         prompt=r["prompt"], kwargs=kw)
     rows = [json.loads(line) for line in open(gen_path, encoding="utf-8")]

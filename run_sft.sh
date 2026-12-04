@@ -12,10 +12,10 @@ if [ "$SEL" = out/sft_sel.jsonl ]; then
 fi
 sha256sum "$SEL"
 /root/tvenv/bin/python sft.py --model /root/models/q4base --pool data/train_pool.jsonl --sel "$SEL" \
-  --out "out/sft_$TAG" --rank "$RANK" --lr "$LR" --epochs "$EPOCHS" --accum 8 --max-len 8192
+  --out "out/sft_$TAG" --rank "$RANK" --lr "$LR" --epochs "$EPOCHS" --accum 8 --max-len "${MAXLEN:-8192}"
 mkdir -p "/results/sft_$TAG" && cp -r "out/sft_$TAG/final" "/results/sft_$TAG/" && cp "out/sft_$TAG/train_log.jsonl" "/results/sft_$TAG/"
 /root/tvenv/bin/python merge_lora.py /root/models/q4base "out/sft_$TAG/final" "/root/models/q4sft_$TAG"
 PYTHONPATH=/root/w python3 sweep.py --model "/root/models/q4sft_$TAG" --dirs out/directions_high.pt --ou ou/edit.safetensors \
-  --configs sft_eval.json --outdir "out/eval_sft_$TAG"
+  --configs "${EVALCFG:-sft_eval.json}" --dev "${DEVSET:-v1}" --outdir "out/eval_sft_$TAG"
 cp "out/eval_sft_$TAG/summary.jsonl" "/results/sft_$TAG/dev_summary.jsonl"
 echo "RUNSFT_DONE $TAG"

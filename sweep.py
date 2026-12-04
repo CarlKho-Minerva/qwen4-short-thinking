@@ -52,9 +52,24 @@ def dev_rows(n_mmlu, seeds_aime):
     return rows
 
 
+def dev_rows2():
+    """The harder dev subset (2026-12-04, after the first dev set flattered adapter B): AIME 2024/2025 at 6 seeds,
+    GPQA main minus every Diamond question at 2 seeds, all 600 MMLU-Pro dev questions, MATH level 5."""
+    rows = []
+    aime = [json.loads(line) for line in open("data/dev_aime2425.jsonl", encoding="utf-8")]
+    rows += [(r, s) for r in aime for s in range(6)]
+    gp = [json.loads(line) for line in open("data/dev_gpqa_main.jsonl", encoding="utf-8")]
+    rows += [(r, s) for r in gp for s in range(2)]
+    rows += [(json.loads(line), 0) for line in open("data/dev_mmlupro600.jsonl", encoding="utf-8")]
+    m5 = [json.loads(line) for line in open("data/dev_math500.jsonl", encoding="utf-8")]
+    rows += [(r, 0) for r in m5 if r.get("level") == 5]
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
+    ap.add_argument("--dev", default="v1", choices=["v1", "v2"])
     ap.add_argument("--dirs", required=True)
     ap.add_argument("--ou", required=True)
     ap.add_argument("--configs", required=True)
@@ -114,7 +129,7 @@ def main():
     if a.refusal:
         refusal_rows = [json.loads(line) for line in open(a.refusal, encoding="utf-8")]
         markers = [m.strip().lower() for m in open("refusal_markers.txt", encoding="utf-8") if m.strip()]
-    rows = dev_rows(a.n_mmlu, a.seeds_aime)
+    rows = dev_rows2() if a.dev == "v2" else dev_rows(a.n_mmlu, a.seeds_aime)
     print(f"dev subset: {len(rows)} generations per config at effort {a.effort}", flush=True)
     for cfg in configs:
         name = cfg["name"]
