@@ -52,6 +52,18 @@ That's the opposite of what the papers found on older, wordier models, and it me
 
 UkisAI's Swift never edited a direction. They found the words that set off overthinking, then fine-tuned the model with a penalty every time it used them, and later added reinforcement learning to win back accuracy. That got them 58% fewer thinking tokens on Qwen3.8. Training changes the model's habits everywhere, which an edit to one lean in one place can't do.
 
-Our version of training is simpler, and it's running now. Qwen4 answers each of about 3,000 training problems several times, I keep its *shortest correct* answer to each, and a small add-on to the weights learns to write like that at the default effort. The first sign is good. On the practice problems, the shortest correct answer was a third shorter than the model's typical correct one, so the short path is already in there. The model just doesn't pick it often enough.
+My first try at training was simple. Qwen4 answered about 3,000 training problems eight times each, I kept its *shortest correct* answer to each one, and a small add-on to the weights learned to write like that. On practice problems it looked great: 43% less thinking, and accuracy didn't move.
 
-It turns out the 3,161 Hmms were doing some work after all. They were how it knew when to stop.
+## Then it met the locked test
+
+It lost. The model did think 35% less on the questions I'd locked away in the morning. But it also got 3.4 points less accurate, and the rule I'd written down allowed 1.5. On AIME 2026 it fell from 92.5% to 87.5%. Was it at least better than turning Qwen4's own effort dial down to "low"? No. The dial saves 22% of the thinking for 1.1 points, which is a better deal than mine. So that model isn't being published as anything.
+
+Why did the practice problems lie to me? I think it's mostly because I tried six settings and kept the best-looking one, which is a reliable way to fool yourself. I built a harder practice set afterwards, and it *still* said the failed model was fine. That's the bad news about practice sets, and it's why the locked test exists.
+
+## Where the thinking actually goes
+
+Here's what I should have looked at first. On the practice AIME problems, 15% of the answers held 71% of all the thinking. Most answers are short. A few run away, for 16,000 tokens or more, and those few are nearly the whole bill. My model had been carefully shortening the short answers, which is where the accuracy lived, and leaving the runaways alone. It's like trying to save money by buying cheaper toothpaste while the rent goes unpaid.
+
+So the next version does the opposite. Normal answers are left exactly as they are. For each runaway answer I stopped the model at several points along the way and asked, three times, "if you had to answer right now, what would you say?" In about half of them it already had the right answer less than halfway through. In 58 of them it had the right answer and then talked itself out of it, which is my favourite number of the day. Those answers get cut at the point where the model already knew, and a new add-on is learning from them now.
+
+Whatever the locked test says about that one, it will be the second model those questions have seen, and its card will say so. The Hmm, it turns out, was doing two jobs. Sometimes it was how the model knew to stop. And sometimes it was how it argued itself out of being right.
