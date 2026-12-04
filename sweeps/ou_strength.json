@@ -1,0 +1,4 @@
+[{"name": "ous_base", "ou": false},
+ {"name": "ous_ou_x0.67", "ou": true, "ou_scale": 0.6667},
+ {"name": "ous_ou_x0.83", "ou": true, "ou_scale": 0.8333},
+ {"name": "ous_ou_x1.0", "ou": true, "ou_scale": 1.0}]

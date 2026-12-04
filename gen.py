@@ -99,6 +99,9 @@ def main():
         kw["speculative_config"] = {"method": "mtp", "num_speculative_tokens": 3}
     if a.edit:
         kw["worker_extension_cls"] = "edit_ext.EditExt"
+        # vLLM's in-place reload wants room beside the KV cache (it asked for 38 GiB for the largest layer and found
+        # 33 at 0.90, 2026-12-04). Outputs do not depend on how much of the card the cache gets.
+        kw["gpu_memory_utilization"] = min(a.gpu_mem, 0.75)
     t0 = time.time()
     llm = LLM(**kw)
     print(f"model loaded in {time.time() - t0:.0f} s", flush=True)

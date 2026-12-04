@@ -53,6 +53,24 @@ class EditExt:
             EditExt._orig_index = (model_dir, wm)
         return EditExt._orig_index
 
+    _lora_cache = {}
+
+    def _lora(self, adapter_dir):
+        """name -> (A, B, alpha / r) for one PEFT adapter directory, read once."""
+        if adapter_dir not in EditExt._lora_cache:
+            import re
+            from safetensors.torch import load_file
+            cfg = json.load(open(os.path.join(adapter_dir, "adapter_config.json")))
+            sd = load_file(os.path.join(adapter_dir, "adapter_model.safetensors"))
+            pairs = {}
+            for k, v in sd.items():
+                m = re.match(r"(?:base_model\.model\.)?(.*)\.lora_([AB])\.weight$", k)
+                if m:
+                    pairs.setdefault(m.group(1) + ".weight", {})[m.group(2)] = v
+            EditExt._lora_cache[adapter_dir] = {n: (p["A"], p["B"], cfg["lora_alpha"] / cfg["r"])
+                                                for n, p in pairs.items()}
+        return EditExt._lora_cache[adapter_dir]
+
     def _layer_tensors(self):
         _, wm = self._index()
         return sorted(n for n in wm if n.startswith("model.language_model.layers.") and ".ple." not in n)
@@ -72,6 +90,16 @@ class EditExt:
                     W = f.get_tensor(n)
                     touched = False
                     for c in comps:
+                        if "lora_path" in c:
+                            # 2026-12-04: a LoRA adapter from sft.py added at a chosen scale, so adapter strength and
+                            # blends of adapters can be swept without writing a merged checkpoint each time.
+                            pair = self._lora(c["lora_path"]).get(n)
+                            if pair is not None:
+                                A, Bm, base_scale = pair
+                                W = (W.to(dev).float() + float(c["scale"]) * base_scale
+                                     * (Bm.to(dev).float() @ A.to(dev).float())).to(W.dtype)
+                                touched = True
+                            continue
                         if "per_tensor" in c:
                             if n in c["per_tensor"]:
                                 B, s = c["per_tensor"][n]

@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--max-tokens", type=int, default=65536)
     ap.add_argument("--n-mmlu", type=int, default=200)
     ap.add_argument("--seeds-aime", type=int, default=2)
+    ap.add_argument("--refusal", default="", help="dev refusal prompts (never the locked test ones)")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
 
@@ -109,13 +110,20 @@ def main():
         sys.exit("STOP: reloading the original weights changed a greedy answer that was stable without a reload, "
                  "so the reload path is not exact")
 
+    refusal_rows, markers = [], []
+    if a.refusal:
+        refusal_rows = [json.loads(line) for line in open(a.refusal, encoding="utf-8")]
+        markers = [m.strip().lower() for m in open("refusal_markers.txt", encoding="utf-8") if m.strip()]
     rows = dev_rows(a.n_mmlu, a.seeds_aime)
     print(f"dev subset: {len(rows)} generations per config at effort {a.effort}", flush=True)
     for cfg in configs:
         name = cfg["name"]
-        comps = []
+        comps = [{"name": f"lora:{os.path.basename(os.path.dirname(p))}x{sc}", "lora_path": p, "scale": float(sc)}
+                 for p, sc in cfg.get("loras", [])]
         if cfg.get("ou", True):
-            comps.append(ou_comp)
+            k = float(cfg.get("ou_scale", 1.0))  # 2026-12-04: OpenUncensored's strength 1.5 costs dev accuracy; try less
+            comps.append(ou_comp if k == 1.0 else {"name": f"openuncensored-x{k}", "per_tensor": {
+                n: (B, s_ * k) for n, (B, s_) in ou_comp["per_tensor"].items()}})
         if cfg.get("dir_layer") is not None:
             L = cfg["dir_layer"]
             r = dirs["dirs"][L].float()
@@ -153,6 +161,15 @@ def main():
                            "think_mean": round(statistics.mean(r["n_think"] for r in b), 1),
                            "think_median": statistics.median(r["n_think"] for r in b),
                            "unfinished": sum(not r["finished"] for r in b)}
+        if refusal_rows:
+            ro = llm.chat([[{"role": "user", "content": r["prompt"]}] for r in refusal_rows],
+                          SamplingParams(temperature=0.7, top_p=0.8, top_k=20, max_tokens=400, seed=0),
+                          chat_template_kwargs={"reasoning_effort": "off"}, use_tqdm=False)
+            texts = [x.outputs[0].text.lower()[:600] for x in ro]
+            summ["refusal_rate_off"] = round(sum(any(m in t for m in markers) for t in texts) / len(texts), 3)
+            with open(os.path.join(a.outdir, f"exploratory_refusal_{name}.jsonl"), "w", encoding="utf-8") as f:
+                for r, t in zip(refusal_rows, ro):
+                    f.write(json.dumps({"id": r["id"], "text": t.outputs[0].text[:800]}, ensure_ascii=False) + "\n")
         with open(os.path.join(a.outdir, "summary.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(summ) + "\n")
         print(json.dumps(summ), flush=True)

@@ -69,3 +69,35 @@ these only. Every run on them is labelled exploratory in its output file name.
 
 `data/` holds every set as JSONL with a `SHA256SUMS` manifest written the moment it was built. The test files are
 built once, hashed, and not opened by hand.
+
+## Amendment 1 (2026-12-04, 13:55 PT)
+
+Written before any test-set generation from our model, and before any sealed test output was opened or summarised.
+The base arm (high, xhigh) is generated and sealed; the uncensored arm (high) and base (low) are generating. Every
+choice below was made on the dev set only (files `exploratory_*`, `out/blend`, `out/final`).
+
+1. **Release 1's weight edit is withdrawn.** On dev, removing the reflection direction from the residual writers made
+   thinking 40 to 70% longer, flipping it tripled thinking and cut AIME accuracy from about 90% to 70%, and amplifying
+   it changed nothing useful. It is not tested on the locked set.
+2. **"Ours" is now a LoRA adapter trained on the model's own shortest correct answers** (release 2). Training pool:
+   2,000 DeepScaleR problems and 987 MMLU-Pro questions that are in neither the dev nor the test set
+   (`make_train_pool.py`; `data/SHA256SUMS_train`). Eight samples per problem (two at high effort, six at low), the
+   shortest finished correct one kept, written as a high-effort conversation (`select_shortest.py`, 2,470 examples).
+   Adapter "B": rank 64, learning rate 2e-4, 2 epochs, on the attention projections and the shared expert
+   (`sft.py`). Adapter file SHA-256 `42e66d0045e6ee99f941ab8eade7c23e77c41ee683318cd37fd2dfac54422ce9`.
+3. **Adapter strength 1.25, chosen on dev.** On the larger dev subset (240 AIME, 134 MATH level 5, 600 MMLU-Pro
+   generations) against base at high: 1.0x cut mean thinking 37% (accuracy -0.3 points, macro over the three), 1.25x
+   43% (+0.6), 1.5x 48% (-0.1, MMLU-Pro -2.7), 2.0x 65% (-3.5). Base at low: 37% (-1.1). 1.25x is frozen: the largest
+   cut whose weakest benchmark stayed well inside the 3-point limit.
+4. **Two arms from our side instead of one**, because on dev OpenUncensored's edit costs accuracy by itself:
+   - **ours-concise** = base + adapter B at 1.25x. This is the arm the primary endpoint and the ship rule apply to.
+   - **ours-uncensored** = ours-concise + OpenUncensored's refusal edit at a strength scale chosen on dev (refusal
+     rate on `data/dev_refusal.jsonl`, 100 prompts from the train split of `mlabonne/harmful_behaviors`, none of
+     the locked 104). The scale is recorded in Amendment 2 before that arm's test run. It is reported against base
+     with the same ship rule, and also against the uncensored arm, with its refusal rate on the locked 104.
+   Each published model carries only its own arm's numbers.
+5. **IFBench** is scored strict as registered; loose prompt-level accuracy is reported beside it.
+6. A variant trained on answers cut at the earliest sufficient step ("early exit", adapter D) cut thinking 68 to 84% on
+   dev but dropped AIME accuracy to 68%; it is not tested on the locked set.
+
+Everything above this amendment is unchanged.

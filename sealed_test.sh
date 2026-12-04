@@ -4,7 +4,8 @@
 set -euo pipefail
 ARM=$1; E=$2; shift 2; EXTRA="$*"
 cd /root/w && mkdir -p sealed /results/sealed
-run() { python3 gen.py --model /root/models/q4base $EXTRA --effort "$E" --tag "test-$ARM" "$@"; }
+MODEL=${MODEL:-/root/models/q4base}   # ours: MODEL=/root/models/<merged dir> sealed_test.sh ours high --edit spec_ou.pt
+run() { python3 gen.py --model "$MODEL" $EXTRA --effort "$E" --tag "test-$ARM" "$@"; }
 run --data data/test_gpqa_diamond.jsonl --seeds 4 --max-tokens 81920 --out "sealed/test_${ARM}_${E}_gpqa.jsonl"
 run --data data/test_aime2026.jsonl --seeds 8 --max-tokens 81920 --out "sealed/test_${ARM}_${E}_aime.jsonl"
 run --data data/test_mmlupro1000.jsonl --seeds 1 --max-tokens 32768 --out "sealed/test_${ARM}_${E}_mmlupro.jsonl"

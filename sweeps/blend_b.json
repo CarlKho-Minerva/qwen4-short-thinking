@@ -1,0 +1,3 @@
+[{"name": "big_base_high", "ou": false},
+ {"name": "big_base_low", "ou": false, "effort": "low"},
+ {"name": "big_B1.0", "ou": false, "loras": [["/root/w/adapters/sft_B/final", 1.0]]}]

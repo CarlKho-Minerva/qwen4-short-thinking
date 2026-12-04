@@ -5,7 +5,7 @@ Hard-links every shard with no adapted tensor, rewrites the others with W' = W +
 rounding to BF16, copies the non-weight files, and verifies every rewritten tensor against a fresh recomputation.
 Optionally applies an edit spec (the OpenUncensored refusal edit) afterwards, so the release is base + adapter + edit.
 
-usage: merge_lora.py <src_model_dir> <adapter_dir> <out_dir> [--spec spec.pt]
+usage: merge_lora.py <src_model_dir> <adapter_dir> <out_dir> [--scale 1.5] [--spec spec.pt]
 """
 import json
 import os
@@ -55,6 +55,9 @@ def main():
     if "--spec" in sys.argv:
         comps = torch.load(sys.argv[sys.argv.index("--spec") + 1], weights_only=False)["components"]
     lora = lora_pairs(adapter)
+    mult = float(sys.argv[sys.argv.index("--scale") + 1]) if "--scale" in sys.argv else 1.0
+    if mult != 1.0:  # adapter strength chosen on the dev set (2026-12-04: 1.5x beat 1.0x and 2.0x)
+        lora = {n: (A, B, sc * mult) for n, (A, B, sc) in lora.items()}
     wm = json.load(open(os.path.join(src, "model.safetensors.index.json")))["weight_map"]
     missing = set(lora) - set(wm)
     if missing:
@@ -94,7 +97,7 @@ def main():
                 bad += not torch.equal(want, fd.get_tensor(n))
         print(f"rewrote {shard}", flush=True)
     summary = {"adapted_or_edited": n_edit, "expected": len(targets), "mismatches": bad,
-               "adapter": os.path.abspath(adapter), "components": [c["name"] for c in comps]}
+               "adapter": os.path.abspath(adapter), "adapter_scale": mult, "components": [c["name"] for c in comps]}
     json.dump(summary, open(os.path.join(out, "MERGE_SUMMARY.json"), "w"), indent=2)
     print(json.dumps(summary), flush=True)
     return 0 if bad == 0 and n_edit == len(targets) else 1

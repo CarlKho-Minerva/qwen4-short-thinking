@@ -1,0 +1,3 @@
+[{"name": "big_B1.5+ou0.83", "ou": true, "ou_scale": 0.8333, "loras": [["/root/w/adapters/sft_B/final", 1.5]]},
+ {"name": "big_B1.5+ou1.0", "ou": true, "ou_scale": 1.0, "loras": [["/root/w/adapters/sft_B/final", 1.5]]},
+ {"name": "big_B1.25+ou0.83", "ou": true, "ou_scale": 0.8333, "loras": [["/root/w/adapters/sft_B/final", 1.25]]}]

@@ -1,0 +1,3 @@
+[{"name": "big_D0.5", "ou": false, "loras": [["/root/w/adapters/sft_D/final", 0.5]]},
+ {"name": "big_B2.0", "ou": false, "loras": [["/root/w/adapters/sft_B/final", 2.0]]},
+ {"name": "big_B1.0+D0.5", "ou": false, "loras": [["/root/w/adapters/sft_B/final", 1.0], ["/root/w/adapters/sft_D/final", 0.5]]}]
