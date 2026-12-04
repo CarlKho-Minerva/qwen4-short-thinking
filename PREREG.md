@@ -70,7 +70,7 @@ these only. Every run on them is labelled exploratory in its output file name.
 `data/` holds every set as JSONL with a `SHA256SUMS` manifest written the moment it was built. The test files are
 built once, hashed, and not opened by hand.
 
-## Amendment 1 (2026-12-04, 13:55 PT)
+## Amendment 1 (2026-12-04, 13:48 PT)
 
 Written before any test-set generation from our model, and before any sealed test output was opened or summarised.
 The base arm (high, xhigh) is generated and sealed; the uncensored arm (high) and base (low) are generating. Every
