@@ -51,7 +51,7 @@ def main():
     m, lm = main_r["_macro"], low_r["_macro"]
     passes = m["ship_rule_passes"]
     unc = a.kind == "uncensored"
-    tags = ["qwen4", "efficient-thinking", "reasoning", "token-efficient"] + (["uncensored", "abliterated"] if unc else [])
+    tags = ["qwen4", "reasoning", "thinking-tokens", "pre-registered"] + (["uncensored", "abliterated"] if unc else [])
     head = (f"At the default `reasoning_effort=\"high\"`, {a.name} used **{pct(m['reduction'])} fewer thinking tokens** "
             f"than Qwen4-35B-A3B on average across SuperGPQA (hard), HMMT February 2026 and MMLU-Pro, with accuracy "
             f"{pts(m['acc_diff'])} points on average (worst benchmark {pts(m['worst_acc_diff'])}). ")

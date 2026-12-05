@@ -1,1 +1,0 @@
-N1 lab, 4 December 2026, updated 15:15 PT while the race runs. The first trained model has been through the locked test and failed it; the second is training.
