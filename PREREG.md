@@ -252,3 +252,20 @@ Macro: 20.5% fewer thinking tokens, accuracy -0.5 points, worst benchmark -0.8, 
 rule on test set A. Refusal rate on the locked 104 prompts: 96.2% (base 94.2%). Read together with test set B: on
 five of the six accuracy benchmarks the model is within a point of base while thinking 12% to 33% less, and on HMMT
 February 2026 it is 5.3 points worse. The registered verdict stands: it failed.
+
+## Amendment 5 (2026-12-04, 20:45 PT): what is published, and the uncensored twin
+
+Decided after Result 3. Carl Kho, shown all three results, chose to publish the third model anyway with a card
+that says it failed ("Yeah, do it. Do all of them"). So:
+
+1. `lowattnspan/Qwen4-35B-A3B-TLDR` is the third model (adapter T at 1.05). Its card carries Result 3's two tables
+   and base at `low`, says in its first lines that the model failed this file's ship rule, and makes no claim that
+   it is as accurate as the base.
+2. **tldr-uncensored** = the third model plus OpenUncensored's refusal edit at five-sixths of its published strength
+   (s = 1.25), the strength chosen on dev in Amendment 2. No new tuning. Before it is published it is run once on
+   test set B and test set A at `high` and on the locked 104 refusal prompts, and its card carries those numbers
+   whatever they are. It is not expected to pass the ship rule, since the model under it did not, and no efficiency
+   claim is made for it. This arm is written down before any generation from it.
+3. A check made after Result 3 and before publishing: `gen.py` silently falls back to string matching when the
+   `math_verify` package is missing, and the two boxes that ran HMMT were set up separately. `regrade_math.py`
+   regraded every math row of every arm with `math_verify` required: 0 of 2,376 grades changed.
