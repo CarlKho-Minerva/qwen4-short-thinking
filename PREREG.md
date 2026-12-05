@@ -201,7 +201,7 @@ passes only if it passes the ship rule on test set B. It is also run on test set
 those questions have seen, and both tables go on the model card whatever they say. Base at `low` is reported on B
 as well.
 
-## Amendment 4a (2026-12-04, 19:22 PT): the third model is frozen
+## Amendment 4a (2026-12-04, 19:19 PT): the third model is frozen
 
 Written before any generation on test set B by this model; the base arm's test B files exist and are unopened and
 unscored. The third model is adapter T (the same file as in Amendment 3a, SHA-256
