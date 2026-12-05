@@ -200,3 +200,16 @@ One model will be run on test set B. It is chosen on dev only, and its hash is r
 passes only if it passes the ship rule on test set B. It is also run on test set A, where it is the third model
 those questions have seen, and both tables go on the model card whatever they say. Base at `low` is reported on B
 as well.
+
+## Amendment 4a (2026-12-04, 19:22 PT): the third model is frozen
+
+Written before any generation on test set B by this model; the base arm's test B files exist and are unopened and
+unscored. The third model is adapter T (the same file as in Amendment 3a, SHA-256
+`c24f30cb7db23d71c950ab213f5aa5938ff5a758d8b91b753713bb181c88a8b1`) merged into the base weights at strength 1.05.
+Arm name in the sealed files: `tldr`.
+
+How 1.05 was chosen, on dev only (the harder dev subset, against base at `high`, files `out/tscale*`): the adapter
+at 1.0 cut mean thinking 9.5% with accuracy -0.2 points; 1.05, 23.2% and -1.0; 1.1, 27.4% and -2.1; 1.2, 46.9% and
+-4.5; 1.5, 77% and -14.8. Result 2 says 1.0 is too weak for the 10% bar and 1.1 already costs more than the 1.5
+points the rule allows on dev, so 1.05 is the one setting between them that was measured. The curve is steep, so
+this is a real bet: the dev estimate has a margin of about a point either way.

@@ -16,6 +16,7 @@ import statistics
 from collections import defaultdict
 
 PRIMARY = ["gpqa_diamond", "aime2026", "mmlupro"]
+PRIMARY_B = ["supergpqa_hard", "hmmt2026", "mmlupro_b"]  # test set B (PREREG amendment 4); a run holds A or B, never both
 
 
 def load(paths):
@@ -89,7 +90,7 @@ def main():
                          "median_base": mb, "median_ours": mo}
         print(f"{bench:14} {len(ids):5d} {ab:9.3f} {ao:9.3f} {ao - ab:+8.3f} [{ci_acc[0]:+.3f},{ci_acc[1]:+.3f}] "
               f"{tb:11.0f} {to:11.0f} {1 - to / tb:8.1%} [{ci_red[0]:.1%},{ci_red[1]:.1%}] {mb:6.0f}/{mo:<6.0f}")
-    prim = [k for k in PRIMARY if k in report]
+    prim = [k for k in PRIMARY if k in report] or [k for k in PRIMARY_B if k in report]
     if prim:
         red = statistics.mean(report[k]["reduction"] for k in prim)
         dacc = statistics.mean(report[k]["acc_diff"] for k in prim)
