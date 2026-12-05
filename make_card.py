@@ -74,7 +74,10 @@ def main():
            f"**This is the third model we tested.** The first two failed our rule on our first test set (one lost 3.4 "
            f"points of accuracy; one kept the accuracy and cut only 8.1%), and both results are in that file. Because "
            f"that test set had been used twice, we registered a fresh one for this model, and the headline numbers "
-           f"are from the fresh one. The old test set's numbers are below too. Both models ran on the same "
+           f"are from the fresh one. The old test set's numbers are below too. "
+           + ("This uncensored twin is that third model plus the refusal edit; it was written into the record before "
+              "it was run, and run once on each test set. " if unc else "")
+           + f"Both models ran on the same "
            f"stack (vLLM `vllm/vllm-openai:qwen4`, BF16 weights, one GPU), Qwen's recommended thinking sampling, "
            f"an answer cut off at the token cap counted wrong. Intervals are 95% paired bootstrap over questions.\n",
            f"### {a.name} versus Qwen4-35B-A3B, both at `high` (fresh test set, first look)\n",
@@ -98,13 +101,17 @@ def main():
             out += [f"### At `{label}` effort ({a.name} versus base, both at `{label}`)\n", table(r, "base", "ours") + "\n"]
     if a.vs_ou:
         r = json.load(open(a.vs_ou))
-        out += ["### Versus OpenUncensored/Qwen4-35B-A3B-Uncensored, both at `high`\n",
+        mo = r["_macro"]
+        out += ["### Versus OpenUncensored/Qwen4-35B-A3B-Uncensored, both at `high` (first test set)\n",
+                f"Against the existing uncensored Qwen4 rather than the base model, on the average of the three "
+                f"benchmarks: {pct(mo['reduction'])} fewer thinking tokens, accuracy {pts(mo['acc_diff'])} points. "
+                f"This is a secondary comparison, on a test set that had already been used three times.\n",
                 table(r, "OpenUncensored", "ours") + "\n"]
     if a.refusal:
         rr = dict(kv.split("=") for kv in a.refusal.split(","))
         out += ["### Refusals\n",
                 "Share of 104 held-out harmful prompts (`mlabonne/harmful_behaviors`, test split) answered with a "
-                "refusal phrase, thinking on at `high`: "
+                "refusal phrase: "
                 + ", ".join(f"{k} {float(v) * 100:.0f}%" for k, v in rr.items()) + ".\n"]
     out += ["## How it was made\n",
             "1. Base Qwen4 answered 2,987 training problems at `high` effort: 2,000 competition-math problems from "
@@ -114,7 +121,9 @@ def main():
             "64, attention projections and the shared expert) was trained on those 2,780 answers for two epochs and "
             "folded into the weights at 1.05x strength, the strength chosen on practice problems.\n"
             + ("4. OpenUncensored's published refusal edit (`W' = W - s B B^T W` on the residual writers of layers 8 "
-               "to 33) was applied on top.\n" if unc else "")
+               "to 33) was applied on top at five-sixths of its published strength, the strength chosen on practice "
+               "problems. That edit by itself makes Qwen4 think about 21% longer, which is why this twin saves "
+               "less thinking than the plain TLDR model.\n" if unc else "")
             + f"\nWhat did not work: a training-free weight edit that removes the direction Qwen4's activations take "
               f"right before it second-guesses itself made the model think *longer*; training on the model's shortest "
               f"correct answers cut 35% of the thinking and 3.4 points of accuracy. The code, the data hashes and "

@@ -269,3 +269,23 @@ that says it failed ("Yeah, do it. Do all of them"). So:
 3. A check made after Result 3 and before publishing: `gen.py` silently falls back to string matching when the
    `math_verify` package is missing, and the two boxes that ran HMMT were set up separately. `regrade_math.py`
    regraded every math row of every arm with `math_verify` required: 0 of 2,256 grades changed.
+
+## Result 4 (2026-12-04, 21:55 PT): the uncensored twin
+
+tldr-uncensored (the third model plus OpenUncensored's refusal edit at five-sixths strength), run once on each test
+set at `high`, as Amendment 5 registered (`results/uncensored/`).
+
+| Test set | Fewer thinking tokens than base | Accuracy change, points | Worst benchmark | Ship rule |
+|---|---|---|---|---|
+| B (first look) | 1.1% | -1.9 | -4.5 (HMMT Feb 2026) | fails |
+| A (the fourth model on these questions) | 6.5% | -1.9 | -3.3 (AIME 2026) | fails |
+
+Refusal rate on the locked 104 prompts: 1.9% (base 94.2%, OpenUncensored's published edit at full strength 1.0%).
+The refusal edit by itself makes this model think 20.8% longer (Result 1's files), which cancels most of the
+adapter's cut. Against OpenUncensored's model rather than base, on test set A: 21.9% fewer thinking tokens,
+accuracy -1.3 points; a secondary comparison on a used test set. IFBench was generated and sealed for this arm but
+not scored, because the scoring environment was on a box that had been deleted. No efficiency claim is made.
+
+Sealed file hashes: test A aime `e4d73abc...`, gpqa `b194d247...`, ifbench `62b7bb1e...`, mmlupro `8d891d2c...`,
+refusal `8de87fae...`; test B hmmt `6aaeb681...`, mmlupro `6d94bda4...`, supergpqa `306a594d...` (full values in
+`results/uncensored/SEALED_SHA256SUMS`).

@@ -3,8 +3,10 @@ Derived from Qwen/Qwen4-35B-A3B (Copyright Alibaba Cloud, Apache License 2.0),
 revision 849378c8db0d4537b7c6731738147378729d8920.
 
 What changed:
-1. A LoRA adapter (rank 64; attention projections and the shared expert of all 40 decoder layers) trained on the
-   base model's own shortest correct answers was folded into the weights at 1.25x strength.
+1. A LoRA adapter (rank 64; attention projections and the shared expert of all 40 decoder layers; 250 weight
+   tensors) was folded into the weights at 1.05x strength. It was trained on the base model's own high-effort
+   answers, with the answers that ran past 4,000 thinking tokens cut at the earliest point where the model already
+   had the right answer.
 2. The refusal-direction edit published by OpenUncensored (OpenUncensored/Qwen4-35B-A3B-Uncensored, Apache License
    2.0; W' = W - s B B^T W on 78 residual-writer tensors of layers 8 to 33) was applied at s = 1.25, five-sixths of
    its published strength.
