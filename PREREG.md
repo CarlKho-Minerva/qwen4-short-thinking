@@ -235,3 +235,20 @@ picture is the same in every attempt: the thinking that our adapters remove is t
 Sealed file hashes for this result: tldr hmmt `8df7bcfe...`, mmlupro `b325105f...`, supergpqa `361809eb...`; base
 high hmmt `bb8ff9a5...`, mmlupro `271bbddb...`, supergpqa `e3e079ca...`; base low hmmt `d9cfd4c3...`, mmlupro
 `8c85d488...`, supergpqa `1be442dd...` (full values in `results/attempt3/SEALED_SHA256SUMS`).
+
+### Result 3, continued (2026-12-04, 20:25 PT): the same model on test set A, its third look
+
+Test set A, tldr versus base, both at `high` (`results/attempt3/main_tldr_A.json`). This was the third model those
+questions have seen, and Amendment 4 fixed in advance that test set B decides, so this table changes no verdict.
+
+| Benchmark | Accuracy, base | Accuracy, ours | Difference (95% CI), points | Mean thinking tokens, base to ours | Reduction (95% CI) |
+|---|---|---|---|---|---|
+| GPQA-Diamond | 87.2% | 86.5% | -0.8 (-2.9 to +1.4) | 7,008 to 4,713 | 32.7% (22.3% to 41.5%) |
+| AIME 2026 | 92.5% | 91.7% | -0.8 (-4.6 to +2.9) | 12,537 to 11,050 | 11.9% (4.0% to 21.9%) |
+| MMLU-Pro | 85.9% | 86.0% | +0.1 (-1.3 to +1.5) | 1,190 to 990 | 16.8% (2.7% to 29.0%) |
+| IFBench (strict) | 45.3% | 43.0% | -2.3 (-7.0 to +2.3) | 7,310 to 6,684 | 8.6% (-0.0% to 16.2%) |
+
+Macro: 20.5% fewer thinking tokens, accuracy -0.5 points, worst benchmark -0.8, which meets the numbers of the ship
+rule on test set A. Refusal rate on the locked 104 prompts: 96.2% (base 94.2%). Read together with test set B: on
+five of the six accuracy benchmarks the model is within a point of base while thinking 12% to 33% less, and on HMMT
+February 2026 it is 5.3 points worse. The registered verdict stands: it failed.
