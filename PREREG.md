@@ -161,7 +161,7 @@ Exploratory, not tested on the locked set: scaling the output rows of six tokens
 "Wait" and the like) to 0.85 or 0.7 of their size. On dev it moved thinking by a few percent and at 0.7 cost about
 7 points on AIME, so it is dropped.
 
-## Result 2 (2026-12-04, 18:35 PT): ours-tail kept the accuracy and missed the 10% bar
+## Result 2 (2026-12-04, 18:28 PT): ours-tail kept the accuracy and missed the 10% bar
 
 Locked test, ours-tail (adapter T at 1.0) versus base, both at `high` (`results/attempt2/main_tail.json`). This was
 the second model evaluated on this test set.
@@ -178,3 +178,25 @@ Macro over the three accuracy benchmarks: 8.1% fewer thinking tokens, accuracy -
 model either. Its accuracy conditions held. Refusal rate on the locked 104 prompts: 95.2% (base 94.2%). Sealed file
 hashes: aime `57d2460b...`, gpqa `1b91e474...`, mmlupro `1ecf4a81...`, ifbench `a7ae2f14...`, refusal `b5b9cad7...`
 (full values in `results/attempt2/SEALED_SHA256SUMS`).
+
+## Amendment 4 (2026-12-04, 18:40 PT): a fresh locked test set B for a third model
+
+Written before any generation on test set B by any model. Test set A has now been used twice, so a third model
+judged on it alone would be a third look. Test set B is new: none of its questions is in test set A, the dev sets
+or the training pool, and no model has been run on it by us (`data_prep_b.py`, hashes in `data/SHA256SUMS_testb`).
+
+| Benchmark | Source | Items | Seeds | Output cap |
+|---|---|---|---|---|
+| SuperGPQA, hard | `m-a-p/SuperGPQA`, `difficulty == "hard"`, 500 drawn with `random.Random(20261205).sample` | 500 | 2 | 81,920 tokens |
+| HMMT February 2026 | `MathArena/hmmt_feb_2026` | 33 | 8 | 81,920 tokens |
+| MMLU-Pro, second slice | `TIGER-Lab/MMLU-Pro` test, 1,000 drawn with `random.Random(20261205).sample` from the questions in none of test A, dev or the training pool | 1,000 | 1 | 32,768 tokens |
+
+Everything else is as registered above: the serving stack, the sampling, how thinking tokens are counted, how
+answers are read (HMMT answers are compared with `math_verify`, as on MATH-500), the bootstrap, and the ship rule
+(at least 10% fewer thinking tokens averaged over the three benchmarks, at most 1.5 points of accuracy lost on
+average, no benchmark down more than 3 points), ours versus base, both at `high`.
+
+One model will be run on test set B. It is chosen on dev only, and its hash is recorded here before its run. It
+passes only if it passes the ship rule on test set B. It is also run on test set A, where it is the third model
+those questions have seen, and both tables go on the model card whatever they say. Base at `low` is reported on B
+as well.
