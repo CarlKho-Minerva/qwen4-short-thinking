@@ -1,0 +1,42 @@
+% Written by make_tables.py. Do not edit by hand.
+\begin{tabular}{@{}lrrrlrrl@{}}
+\toprule
+ & & \multicolumn{3}{c}{Accuracy} & \multicolumn{3}{c}{Mean thinking tokens} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Benchmark & Items & Base & Model & Difference [95\% CI] & Base & Model & Reduction [95\% CI] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Attempt 1: shortest-correct adapter, strength 1.25, test set A (first look, deciding)}} \\
+GPQA-Diamond & 198 & 87.2\% & 84.2\% & $-3.0$ [$-5.6$, $-0.4$] & 7,008 & 4,899 & 30.1\% [19.7\%, 40.3\%] \\
+AIME 2026 & 30 & 92.5\% & 87.5\% & $-5.0$ [$-10.4$, $-0.4$] & 12,537 & 10,730 & 14.4\% [5.4\%, 31.4\%] \\
+MMLU-Pro & 1,000 & 85.9\% & 83.6\% & $-2.3$ [$-4.0$, $-0.7$] & 1,190 & 481 & 59.6\% [50.7\%, 68.2\%] \\
+IFBench (strict) & 300 & 45.3\% & 37.3\% & $-8.0$ [$-13.0$, $-3.3$] & 7,310 & 4,207 & 42.4\% [35.5\%, 48.8\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Attempt 2: tail-trim adapter, strength 1.0, test set A (second look, deciding)}} \\
+GPQA-Diamond & 198 & 87.2\% & 87.2\% & $+0.0$ [$-2.4$, $+2.3$] & 7,008 & 5,825 & 16.9\% [5.1\%, 28.2\%] \\
+AIME 2026 & 30 & 92.5\% & 92.9\% & $+0.4$ [$-2.1$, $+2.9$] & 12,537 & 12,413 & 1.0\% [$-$4.9\%, 10.6\%] \\
+MMLU-Pro & 1,000 & 85.9\% & 85.4\% & $-0.5$ [$-2.0$, $+1.0$] & 1,190 & 1,116 & 6.3\% [$-$7.9\%, 18.6\%] \\
+IFBench (strict) & 300 & 45.3\% & 42.7\% & $-2.7$ [$-7.3$, $+2.0$] & 7,310 & 6,825 & 6.6\% [$-$0.9\%, 13.5\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Attempt 3: tail-trim adapter, strength 1.05, test set B (first look, deciding)}} \\
+SuperGPQA, hard & 500 & 63.2\% & 62.4\% & $-0.8$ [$-2.8$, $+1.1$] & 9,251 & 7,259 & 21.5\% [13.7\%, 29.1\%] \\
+HMMT Feb 2026 & 33 & 87.1\% & 81.8\% & $-5.3$ [$-9.5$, $-1.1$] & 20,829 & 18,771 & 9.9\% [3.7\%, 17.1\%] \\
+MMLU-Pro, second slice & 1,000 & 85.1\% & 85.2\% & $+0.1$ [$-1.4$, $+1.6$] & 1,298 & 1,087 & 16.2\% [2.7\%, 28.0\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Attempt 3: tail-trim adapter, strength 1.05, test set A (third look, not deciding)}} \\
+GPQA-Diamond & 198 & 87.2\% & 86.5\% & $-0.8$ [$-2.9$, $+1.4$] & 7,008 & 4,713 & 32.7\% [22.3\%, 41.5\%] \\
+AIME 2026 & 30 & 92.5\% & 91.7\% & $-0.8$ [$-4.6$, $+2.9$] & 12,537 & 11,050 & 11.9\% [4.0\%, 21.9\%] \\
+MMLU-Pro & 1,000 & 85.9\% & 86.0\% & $+0.1$ [$-1.3$, $+1.5$] & 1,190 & 990 & 16.8\% [2.7\%, 29.0\%] \\
+IFBench (strict) & 300 & 45.3\% & 43.0\% & $-2.3$ [$-7.0$, $+2.3$] & 7,310 & 6,684 & 8.6\% [$-$0.0\%, 16.2\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Base model at low effort, test set A (registered baseline)}} \\
+GPQA-Diamond & 198 & 87.2\% & 86.0\% & $-1.3$ [$-3.5$, $+1.0$] & 7,008 & 5,365 & 23.4\% [13.3\%, 34.2\%] \\
+AIME 2026 & 30 & 92.5\% & 91.7\% & $-0.8$ [$-3.3$, $+1.7$] & 12,537 & 12,068 & 3.7\% [$-$4.6\%, 15.4\%] \\
+MMLU-Pro & 1,000 & 85.9\% & 84.6\% & $-1.3$ [$-2.9$, $+0.3$] & 1,190 & 743 & 37.6\% [25.8\%, 48.2\%] \\
+IFBench (strict) & 300 & 45.3\% & 41.7\% & $-3.7$ [$-8.7$, $+1.3$] & 7,310 & 3,810 & 47.9\% [42.1\%, 53.6\%] \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Base model at low effort, test set B (registered baseline)}} \\
+SuperGPQA, hard & 500 & 63.2\% & 62.9\% & $-0.3$ [$-2.6$, $+2.0$] & 9,251 & 6,596 & 28.7\% [21.6\%, 35.5\%] \\
+HMMT Feb 2026 & 33 & 87.1\% & 85.2\% & $-1.9$ [$-4.5$, $+0.8$] & 20,829 & 20,990 & $-$0.8\% [$-$7.1\%, 7.1\%] \\
+MMLU-Pro, second slice & 1,000 & 85.1\% & 83.3\% & $-1.8$ [$-3.4$, $-0.2$] & 1,298 & 784 & 39.6\% [27.3\%, 51.1\%] \\
+\bottomrule
+\end{tabular}

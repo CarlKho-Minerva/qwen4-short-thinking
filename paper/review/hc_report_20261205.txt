@@ -1,0 +1,284 @@
+vet-hc: prose review of paper_text.txt, PREREG.md: HCs = composition, evidencebased, professionalism, dataviz, communicationdesign, hypothesisdevelopment, interventionalstudy, studyreplication, confidenceintervals, significance, sampling; gpt-6.1-sol on the Azure credits lane
+# vet-hc prose review: paper_text.txt, PREREG.md
+
+## #composition (gpt-6.1-sol, 36 s, 16794 tokens in, 1851 out)
+
+1. [paper_text.txt:186] Have you communicated with a clear and precise style that utilizes nuances of language to transmit messages in a particularly parsimonious or subtle manner?
+   > I wrote each before carrying out the runs to which it applies.
+   Problem: This blanket chronology does not accurately describe Amendment 5, which records a publication decision made after Result 3 and a grading check already completed. The paper also divides that amendment between two entries in its summary, obscuring the correspondence with the public record.
+   Fix: Replace the sentence with: “The record includes prospective amendments and retrospective disclosures. Amendment 5 records the decision to publish after Result 3 and a completed grading check; it registers the combined model before that model’s runs.” Identify the amendment numbers in the subsequent summary.
+2. [PREREG.md:232] Have you communicated with a clear and precise style that utilizes nuances of language to transmit messages in a particularly parsimonious or subtle manner?
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: This wording presents a causal explanation as an observed result and incorrectly suggests that every attempt lost competition-mathematics accuracy. Attempt 2 increased the AIME point estimate by 0.4 points; the comparisons do not isolate whether removing particular thinking tokens caused the other losses.
+   Fix: Replace with: “Attempts 1 and 3 reduced thinking tokens and lowered accuracy on their deciding competition-mathematics benchmarks. Attempt 2 showed no clear change in either measure on AIME. These comparisons do not establish which reasoning steps the model needed.”
+3. [paper_text.txt:346] Have you avoided passive voice, stilted diction, elaborate structure, and imprecision?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: “Could only” asserts a guaranteed direction of effect that the evidence does not establish. Repeated evaluation can introduce optimistic selection bias, but individual later results can also worsen.
+   Fix: Replace with: “I have disclosed every use after the first. Repeated evaluation could have biased the apparent performance of later adapters upward, so I treated the third adapter’s set A results as non-deciding.”
+4. [paper_text.txt:267] Have you communicated with a clear and precise style that utilizes nuances of language to transmit messages in a particularly parsimonious or subtle manner?
+   > The adapter had shortened only the long answers, as I had trained it to do.
+   Problem: An unchanged median and a reduction in mean token use do not establish that only long answers became shorter. The sentence turns evidence consistent with the training objective into an exclusive claim about the adapter’s behavior.
+   Fix: Replace with: “The lower mean and unchanged median on GPQA-Diamond are consistent with shortening concentrated among longer answers.” Retain “only” only if an answer-length analysis directly supports it.
+5. [paper_text.txt:298] Have you written and spoken simply, directly, and sincerely with your intended audience in mind?
+   > The adapters reduced thinking on those two mathematics competitions by 14.4% and 9.9%, at a cost of 5.0 and 5.3 points, respectively.
+   Problem: The plural “adapters” does not identify which attempts supply these figures. Readers must consult the tables to discover that the sentence combines Attempt 1 on AIME with Attempt 3 on HMMT, rather than describing a common result across adapters.
+   Fix: Replace with: “Attempt 1 reduced thinking on AIME 2026 by 14.4% and lost 5.0 accuracy points; Attempt 3 reduced thinking on HMMT by 9.9% and lost 5.3 points.”
+6. [paper_text.txt:362] If you used AI tools or peer feedback to help edit your writing, did you carefully review and edit this to be specific and reflect your own authentic ideas, voice, and style?
+   > I used generative AI tools, among them Claude to help write the code and draft the text and ChatGPT to edit the prose, and I take responsibility for the content.
+   Problem: The disclosure identifies the tools and accepts responsibility, but it does not explain whether the author reviewed and revised their contributions. Responsibility alone does not demonstrate the review required by this item.
+   Fix: If accurate, add: “I reviewed the generated code and text, checked the reported claims against the pre-registration and result files, and revised the prose to reflect my own interpretations and voice.” Otherwise, perform that review before adding the statement.
+
+Already meets:
+- [paper_text.txt:344] Have you communicated with a clear and precise style that utilizes nuances of language to transmit messages in a particularly parsimonious or subtle manner?: "The fact that low effort met the rule therefore does not establish that it loses less than 1.5 points."
+- [paper_text.txt:230] Have you avoided passive voice, stilted diction, elaborate structure, and imprecision?: "I withdrew the edit without running it on a test set."
+- [paper_text.txt:38] Have you written and spoken simply, directly, and sincerely with your intended audience in mind?: "Before the model gives an answer, it writes out some reasoning, which I will call its thinking."
+- [paper_text.txt:94] Have you considered when to use paraphrase, quotation, or summary to incorporate necessary information smoothly into your communication?: "Qwen4-35B-A3B is a newer model, and its makers describe its thinking as “markedly more concise across all effort levels, with the levels now clearly better separated” [10]."
+- [paper_text.txt:146] Have you endeavored to tailor your stylistic decisions to discipline-specific norms of writing?: "Alongside these estimates I report 95% paired bootstrap intervals over questions, from 10,000 resamples."
+
+## #evidencebased (gpt-6.1-sol, 44 s, 16898 tokens in, 2287 out)
+
+1. [paper_text.txt:186] Have you backed every claim with evidence and explained how your evidence supports the claim?
+   > I made five dated amendments to the record. I wrote each before carrying out the runs to which it applies.
+   Problem: PREREG.md contains eight dated amendment entries, including Amendments 3a and 4a. The paper also presents the retrospective grading check as though it belonged to a uniformly prospective amendment process.
+   Fix: Replace with: “The record contains eight dated amendment entries, summarized below as five substantive departures and checks. Changes governing new model runs were recorded before those runs; Amendment 5 also documents a retrospective grading check.”
+2. [PREREG.md:232] Have you backed every claim with evidence and explained how your evidence supports the claim?
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: The results do not support this universal or mechanistic conclusion: Attempt 2 slightly improved AIME accuracy, and Attempt 3's AIME accuracy interval includes zero. Aggregate changes in token counts and accuracy also do not identify which removed reasoning was necessary.
+   Fix: Replace with: “Attempts 1 and 3 lost accuracy on their deciding competition mathematics benchmarks while reducing thinking tokens. This is consistent with removing useful reasoning, but does not establish that mechanism or show the same effect in every attempt.”
+3. [paper_text.txt:267] Have you identified information that makes for compelling (relevant and substantial) evidence?
+   > The adapter had shortened only the long answers, as I had trained it to do.
+   Problem: An unchanged median and a lower mean do not establish that only long answers became shorter. The reported evidence supports a distributional interpretation, not the exclusive claim about individual answers.
+   Fix: Replace with: “The lower mean and unchanged median on GPQA-Diamond are consistent with reductions concentrated among longer answers.” To retain “only,” add paired token-length changes grouped by the base model's answer length.
+4. [paper_text.txt:346] Have you gone through your text and understood which pieces need evidence?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: Test-set reuse creates a risk of optimistic selection, but it does not necessarily improve observed performance. The categorical direction of the effect is neither demonstrated nor guaranteed.
+   Fix: Replace with: “I have disclosed every use after the first. Reusing set A created a risk of optimistic selection, so its later results should not be treated as fresh confirmation.”
+5. [paper_text.txt:320] Have you clearly identified the argument you are backing up with evidence?
+   > The finding is narrow: on Qwen4-35B-A3B, on these questions, I found no adapter (a trained addition to the model) worth using instead of a setting that can already be changed when making a request.
+   Problem: “Worth using” broadens the conclusion beyond failure of the registered rule and implies a general preference ranking. The paper itself reports that Attempt 3 lost less accuracy than low effort on set A and that the interventions saved thinking on different kinds of problems.
+   Fix: Replace with: “On Qwen4-35B-A3B and these questions, none of the three adapters met the rule on its deciding test set, whereas low effort met the numerical thresholds on both sets. These results do not establish that low effort is preferable for every task or accuracy–token trade-off.”
+6. [paper_text.txt:146] Have you included an annotation (footnote/endnote) highlighting how and why you’ve utilized evidence, demonstrating that you’ve considered alternative approaches?
+   > I applied the rule to the point estimates, the values calculated from the observed results.
+   Problem: The paper explains its evidence choices in the main text but contains no evidence-use annotation of the requested kind. A short note could explicitly distinguish the registered decision procedure from an alternative uncertainty-based procedure.
+   Fix: Add a footnote: “I use point estimates for the pass/fail verdict because that procedure was registered before testing. An alternative would require confidence bounds to satisfy each threshold; I did not substitute that rule after seeing the results. The intervals instead describe uncertainty around the reported differences.”
+
+Already meets:
+- [paper_text.txt:146] Have you included evidence of the appropriate type (quantitative vs. qualitative, empirical vs. normative) or a combination of them in the given context?: "Alongside these estimates I report 95% paired bootstrap intervals over questions, from 10,000 resamples."
+- [paper_text.txt:289] Have you identified information that makes for compelling (relevant and substantial) evidence?: "Compared with the same model at high effort, the model at low effort used 21.6% fewer thinking tokens on set A at a cost of 1.1 points, and 22.5% fewer on set B at a cost of 1.3 points."
+- [paper_text.txt:95] Have you clearly identified the argument you are backing up with evidence?: "There are two things to establish: whether the model can be trained to produce fewer thinking tokens without losing accuracy when its effort setting is left at the default, and whether doing so yields a better trade between thinking tokens and accuracy than simply turning the setting down."
+- [paper_text.txt:292] Have you sought out and considered any counter-evidence for your claims?: "On set A the third model lost less accuracy than low effort for a similar reduction in thinking, but this was the third time I had tested an adapter on those questions."
+- [paper_text.txt:42] Have you used enough sources in consultation with assignment guidelines and discipline-specific norms?: "Several groups report that it can. BottleCap AI’s ThinkingCap reports 37.2% fewer thinking tokens on the open model Qwen3.8-27B at a cost of 0.86 points of accuracy [3], and UkisAI’s Swift reports up to 58.3% fewer on the same model at a cost of less than one percent of accuracy [12]."
+- [paper_text.txt:188] Have you included in-text citations for every source listed in your references?: "I moved the planned addition of OpenUncensored’s refusal edit [8] into a separate, secondary experimental condition."
+- [paper_text.txt:322] Have you effectively evaluated the presentation of evidence for a given purpose by others and justified the evaluation (when applicable)?: "This does not contradict the earlier reports, which studied an older model on which lowering the effort setting cost about nine points [3]."
+
+## #professionalism (gpt-6.1-sol, 32 s, 17627 tokens in, 1677 out)
+
+1. [paper_text.txt:186] Have you followed assignment instructions carefully and precisely?
+   > I made five dated amendments to the record. I wrote each before carrying out the runs to which it applies.
+   Problem: PREREG.md contains seven dated amendment entries: 1, 2, 3, 3a, 4, 4a and 5. The paper groups these into five changes without explaining that grouping, and its blanket timing claim obscures the fact that Amendment 5 includes publication decisions and a grading check made after Result 3.
+   Fix: Replace with: “The record contains seven dated amendment entries, summarized below as five substantive changes. Prospective changes were recorded before the affected model runs; Amendment 5 also records a publication decision and a grading check made after Result 3.”
+2. [paper_text.txt:346] Have you followed assignment instructions carefully and precisely?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: Repeated evaluation creates an opportunity for optimistic selection, but it does not guarantee that subsequent results can only improve. The categorical wording exceeds the evidence and the author's stated requirement to hedge claims.
+   Fix: Replace with: “I have disclosed every use after the first; repeated evaluation creates a risk of optimistic selection, even though tuning used separate practice problems.”
+3. [PREREG.md:233] Have you followed assignment instructions carefully and precisely?
+   > picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: The experiments associate token reductions with accuracy losses in some conditions; they do not establish that the removed reasoning was necessary. The claim also overgeneralizes across attempts, since Attempt 2 did not lose accuracy on AIME.
+   Fix: Preserve the dated original and add a correction: “Attempts 1 and 3 reduced thinking on competition mathematics while losing accuracy. These results do not identify which reasoning steps were necessary, and Attempt 2 showed no accuracy loss on AIME.”
+4. [paper_text.txt:166] Have you explored field-specific norms regarding professionalism?
+   > For each problem, I kept the finished correct answer that used the fewest thinking tokens.
+   Problem: The surrounding methods description says that eight answers were sampled but omits the registered mixture of two high-effort and six low-effort samples. That distinction is material to reproducibility and to interpreting a study whose central comparison is against low effort.
+   Fix: Replace the preceding sampling sentence with: “I had the unmodified model answer each training problem eight times: twice at high effort and six times at low effort. I kept the shortest finished correct answer and formatted it as a high-effort conversation for training.”
+5. [paper_text.txt:306] Have you explored field-specific norms regarding professionalism?
+   > I ran the combined model once on each test set.
+   Problem: PREREG.md discloses that IFBench outputs for the combined model were generated and sealed but not scored because the scoring environment had been deleted. The paper reports the combined model's results without this qualification, leaving a registered secondary outcome's missing status unexplained.
+   Fix: Add immediately after this sentence: “IFBench outputs for this model were generated and sealed but were not scored because the machine containing the scoring environment had been deleted.”
+
+Already meets:
+- [paper_text.txt:362] Are you thoughtfully and appropriately presenting yourself as the creator of a work product?: "I used generative AI tools, among them Claude to help write the code and draft the text and ChatGPT to edit the prose, and I take responsibility for the content."
+- [paper_text.txt:339] Are grammar and punctuation rules followed consistently?: "I studied one model and one family of interventions, so the results say nothing about other models or other methods."
+- [paper_text.txt:341] Is your spelling consistent and correct?: "The benchmarks are small."
+- [paper_text.txt:42] Are all your sources cited in the appropriate format?: "Several groups report that it can. BottleCap AI’s ThinkingCap reports 37.2% fewer thinking tokens on the open model Qwen3.8-27B at a cost of 0.86 points of accuracy [3], and UkisAI’s Swift reports up to 58.3% fewer on the same model at a cost of less than one percent of accuracy [12]."
+- [paper_text.txt:88] Have you explained your non-obvious choices in presenting and tailoring your work to a specific field?: "The marks are point estimates; intervals exist for each benchmark only (Table 2)."
+- [paper_text.txt:215] If you have broken professional norms, have you thoroughly explained why you made that choice and why it was effective?: "I published the third model despite its failure and stated that it had failed in the opening lines of its model card, the document that describes the model."
+
+## #dataviz (gpt-6.1-sol, 22 s, 17080 tokens in, 1207 out)
+
+1. [PREREG.md:232] The application’s inferences about the visualization extrapolate information (overinterpretation).
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: The tables do not establish that the removed thinking was necessary, and the pattern is not the same in every attempt: Attempt 2 reduced AIME thinking by 1.0% while its accuracy point estimate increased by 0.4 points. The observed reductions and accuracy changes cannot identify which reasoning tokens were needed.
+   Fix: Replace with: “Attempts 1 and 3 reduced thinking on competition mathematics and had lower accuracy point estimates; Attempt 2 showed little change in either measure on AIME. These comparisons do not establish which removed reasoning steps were necessary.”
+2. [paper_text.txt:84] Have you added a figure caption that concisely describes the visualization trends?
+   > Figure 1: Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks.
+   Problem: The caption explains the axes, encodings, thresholds and uncertainty, but does not summarize the principal pattern visible in the figure. A reader must consult the main text to learn how the adapters compare with low effort.
+   Fix: Add to the caption: “Low effort met the rule’s numerical conditions on both sets; each adapter missed at least one condition on its deciding set. Attempt 3 met the numbers only on its non-deciding third look at set A.”
+3. [paper_text.txt:84] Have you justified the choice of visualization for the given variable(s), purpose, and context in your footnote?
+   > Figure 1: Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks.
+   Problem: The caption describes what the plot displays but does not explain why this visualization was chosen. The suitability of a two-axis plot for comparing the token–accuracy trade-off remains implicit.
+   Fix: Add a caption sentence: “Plotting token reduction against accuracy change makes the trade-off between these two numerical outcomes directly comparable across adapters and effort settings.”
+
+Already meets:
+- [paper_text.txt:85] Have you made your visualization clear and easy to read?: "Circles, squares and triangles are my three adapters; diamonds are the unmodified model at low effort."
+- [paper_text.txt:84] Have you chosen an appropriate visualization for the type of data and/or type of variable?: "Figure 1: Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks."
+- [paper_text.txt:100] Have you made a visualization that is relevant to your purpose, adds value to your work product, and/or supports your overall argument?: "All three attempts failed to meet their criteria, whereas changing the effort setting met the specified thresholds on both test sets (Figure 1)."
+- [paper_text.txt:84] Have you included the essential elements of a graph?: "Figure 1: Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks."
+- [paper_text.txt:291] Have you analyzed or interpreted the data visualization? In particular, did you discuss specific interesting features like overall trends, outliers, skew, heteroscedasticity, and/or symmetry? This may require drawing on the principles of other HCs, like #descriptivestats, #distributions, or #regression.: "On that set, low effort saved more thinking than the third model and cost less accuracy."
+- [paper_text.txt:86] Have you justified specific choices concerning bin width, data manipulation, color, scale, thickness, etc?: "A filled mark met all three conditions, including the one on the worst benchmark, and a hollow mark missed at least one."
+
+## #communicationdesign (gpt-6.1-sol, 22 s, 16461 tokens in, 913 out)
+
+1. [paper_text.txt:222] Are all graphics used clear and relevant to your message?
+   > Table 1 gives all the results averaged across benchmarks, and Table 2 gives the results for each benchmark separately, along with their intervals (the ranges of uncertainty around the estimates).
+   Problem: This description overstates the tables’ coverage: neither table includes the secondary comparisons involving the refusal edit that are reported in Section 3.6. The captions’ references to “Every comparison” likewise make the visual summaries’ scope unclear.
+   Fix: Replace this sentence with: “Table 1 summarizes the three adapter attempts and the low-effort baseline across benchmarks; Table 2 breaks those comparisons down by benchmark and reports uncertainty intervals. Secondary comparisons involving the refusal edit are reported in Section 3.6.” Narrow both table captions to the same scope.
+2. [paper_text.txt:86] Have you explained how using #communicationdesign improved your ability to communicate effectively?
+   > The shaded corner holds the two conditions of the pre-registered rule that these axes can show.
+   Problem: The caption explains the visual encoding, but the paper does not explicitly explain why these design choices help readers understand the central result. A brief rationale would distinguish the figure’s communication benefit from a description of its symbols.
+   Fix: Add after the Figure 1 caption: “Plotting thinking saved against accuracy change makes the trade-off visible without requiring readers to compare separate columns of numbers. The shaded region shows the two average thresholds, while filled and hollow marks also convey whether the worst-benchmark condition was met.”
+
+Already meets:
+- [paper_text.txt:86] Have you adhered to the main principles of communication design?: "A filled mark met all three conditions, including the one on the worst benchmark, and a hollow mark missed at least one."
+- [paper_text.txt:84] Do your visuals enhance the communication, providing a value add to your work?: "Figure 1: Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks."
+
+## #hypothesisdevelopment (gpt-6.1-sol, 21 s, 16202 tokens in, 971 out)
+
+1. [paper_text.txt:272] Have you fully developed your hypothesis with a clear, concise causal mechanism?
+   > The third model came from the hope that there was a setting along a steep curve at which thinking would fall enough before accuracy fell too far.
+   Problem: This describes an expected trade-off, but the paper never explicitly develops the causal hypothesis behind the adapters: why learning from selected shorter answers should remove unnecessary reasoning while preserving useful reasoning. The training procedures and practice measurements motivate the attempts, but do not themselves explain that mechanism.
+   Fix: Add before the intervention descriptions: “My hypothesis was that training on shorter correct answers would make the model more likely to finish its reasoning earlier, while retaining the steps needed for correctness. For the second adapter, leaving short correct answers unchanged was intended to preserve ordinary reasoning while teaching earlier stopping on unusually long answers. This assumes that the removed steps are unnecessary, an assumption these tests could reject.” Identify the increase in adapter strength as a prediction derived from this hypothesis, rather than a separate causal explanation.
+2. [PREREG.md:232] The application generates a sensible hypothesis but does not explain how the causal mechanism explains the patterns seen in data visualizations.
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: This treats a possible explanation of the token–accuracy pattern as established: the measurements do not isolate whether lost accuracy comes from removing necessary reasoning or from other changes induced by training. It also overstates consistency across attempts, since the second adapter slightly increased AIME accuracy and the third adapter's AIME loss was small and uncertain.
+   Fix: Preserve the dated record and append a clarification: “The larger competition-mathematics losses in attempts 1 and 3 are consistent with the adapters shortening useful reasoning, but do not establish that mechanism. Attempt 2 did not show this loss on AIME. An alternative is that training altered answer quality independently of reasoning length; comparing correctness after forced stopping at matched token budgets would help distinguish these explanations.”
+
+Already meets:
+- [paper_text.txt:230] Have you considered alternative hypotheses?: "One possibility is that the model checks its work again partly to find out whether it has finished."
+- [paper_text.txt:249] Have you supported your hypothesis development with evidence (e.g., existing theories or studies)?: "The same pattern appeared in the pool of answers used for training, where the 13% of answers longer than 4,000 tokens accounted for 80%."
+- [paper_text.txt:143] Is your hypothesis specific enough?: "A model passes only if R is at least 10%, D is no lower than −1.5, and accuracy on no single benchmark falls by more than 3 points."
+
+## #interventionalstudy (gpt-6.1-sol, 25 s, 16383 tokens in, 1297 out)
+
+1. [PREREG.md:232] Have you evaluated the study design by outlining its strengths and limitations?
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: This asserts both a consistent pattern across all attempts and a mechanism that the experiment does not establish. Attempt 2 slightly increased measured AIME accuracy, and changing model weights does not isolate the effect of removing particular thinking tokens from other effects of the adapter.
+   Fix: Replace with: "Attempts 1 and 3 lost accuracy on their deciding competition-mathematics benchmarks. These comparisons do not establish whether the losses resulted from shorter thinking or from other changes caused by the adapters; Attempt 2 showed no clear loss on AIME."
+2. [paper_text.txt:346] Have you accounted for (or at least mentioned) extraneous variables and cognitive biases?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: Repeated evaluation can bias selection toward favorable results, but it does not guarantee that subsequent adapters will look better. The absolute claim obscures the distinction between a risk of adaptive selection and the actual direction of any bias.
+   Fix: Replace with: "I have disclosed every use after the first. Reusing set A could have biased later choices toward adapters that performed favorably on those questions, so its later results are not independent confirmation."
+3. [paper_text.txt:166] Have you provided a detailed description of the study and backed up the design choices with evidence (e.g., methods used in similar studies)?
+   > I had the unmodified model answer each training problem eight times.
+   Problem: The paper omits that these eight samples comprised two high-effort and six low-effort responses, and that selected responses were rewritten as high-effort conversations. This is consequential intervention detail: Attempt 1 incorporated behavior elicited by the very effort setting used as the comparison baseline, whereas Attempt 2 used only high-effort samples.
+   Fix: Replace with: "I had the unmodified model answer each training problem eight times: twice at high effort and six times at low effort. I kept the shortest finished correct response and formatted it as a high-effort training conversation. Attempt 2 instead used only high-effort samples." Also add the registered adapter rank, learning rate, training duration, and trained weight components to the Methods section, distinguishing details recorded for each adapter.
+
+Already meets:
+- [paper_text.txt:95] Have you provided an in-depth explanation of why you chose an interventional study?: "There are two things to establish: whether the model can be trained to produce fewer thinking tokens without losing accuracy when its effort setting is left at the default, and whether doing so yields a better trade between thinking tokens and accuracy than simply turning the setting down."
+- [paper_text.txt:111] Have you provided a detailed description of the study and backed up the design choices with evidence (e.g., methods used in similar studies)?: "I used the sampling settings that the model’s makers recommend for thinking, which govern how the model chooses each successive piece of text."
+- [paper_text.txt:109] Have you accounted for (or at least mentioned) extraneous variables and cognitive biases?: "I ran the models using vLLM [6], the software that runs the model and generates its answers, from one fixed container image, so the software environment did not change."
+- [paper_text.txt:327] Have you evaluated the study design by outlining its strengths and limitations?: "What matters for interpreting this result is that I fixed the rule, chose set B as the set on which to judge success, and settled on the model before running the experiment."
+
+## #studyreplication (gpt-6.1-sol, 28 s, 16354 tokens in, 1365 out)
+
+1. [paper_text.txt:101] The application does not explain the relationship between the replication and the original study, including why the type of replication was chosen (i.e., what is the 'value add' of this replication)?
+   > I conducted this work independently of UkisAI, BottleCap AI and the Qwen team, and the models I release with this work are not versions of their models.
+   Problem: The paper explains the value of testing a newer model against its effort setting, but does not identify which earlier experimental procedure, if any, the adapters replicate. Without distinguishing retained methods from newly devised interventions, readers cannot tell whether this is a partial replication of a particular study or an independent test of a broader claim.
+   Fix: Add a short comparison identifying the earlier study or claim being tested, which training and evaluation procedures are retained, and which are changed. If no earlier procedure is reproduced, state: “This study tests whether the reported benefit of additional training extends to Qwen4-35B-A3B using independently designed interventions; it does not reproduce ThinkingCap’s or Swift’s training procedure.” Explain that changing the base model addresses whether the benefit persists when lowering effort has a smaller accuracy cost.
+2. [PREREG.md:232] Have you discussed the validity and generalizability of your study replication?
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: This interpretation goes beyond the comparisons: modifying weights changes more than token count, so accompanying accuracy losses do not establish that the removed thinking was necessary. It also overstates consistency across attempts, since the second adapter's AIME point estimate increased rather than decreased.
+   Fix: Preserve the dated record and append a clarification: “In the first and third attempts, reductions in thinking on competition mathematics accompanied accuracy losses. These comparisons do not establish that the removed tokens were necessary, and the second attempt did not show an AIME accuracy loss.”
+3. [paper_text.txt:346] Are there any potential limitations of your study replication?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: The paper appropriately discloses test-set reuse, but the claim that reuse could only improve apparent performance is unsupported. Adaptive reuse can bias selection toward favorable results, but it does not guarantee a direction of change in any particular comparison.
+   Fix: Replace with: “I have disclosed every use after the first; reusing the set risks selecting adapters that look better on those questions than they would on fresh questions.”
+
+Already meets:
+- [paper_text.txt:95] Have you explained how the replication adds value to the original study?: "There are two things to establish: whether the model can be trained to produce fewer thinking tokens without losing accuracy when its effort setting is left at the default, and whether doing so yields a better trade between thinking tokens and accuracy than simply turning the setting down."
+- [paper_text.txt:322] Have you identified the limitations of the current studies to demonstrate the need for a study replication?: "This does not contradict the earlier reports, which studied an older model on which lowering the effort setting cost about nine points [3]."
+- [paper_text.txt:344] Have you discussed the validity and generalizability of your study replication?: "The fact that low effort met the rule therefore does not establish that it loses less than 1.5 points."
+- [paper_text.txt:341] Are there any potential limitations of your study replication?: "AIME 2026 has 30 problems and HMMT has 33, so the intervals span several points, and any judgment close to the threshold is uncertain."
+
+## #confidenceintervals (gpt-6.1-sol, 26 s, 17177 tokens in, 1466 out)
+
+1. [paper_text.txt:88] Have you correctly constructed your confidence intervals, clearly indicating the process and explaining what each term is?
+   > The marks are point estimates; intervals exist for each benchmark only (Table 2).
+   Problem: The paper omits intervals for the average token reduction and average accuracy change, although these are central endpoints of the ship rule. PREREG.md specifies intervals for the primary endpoint and says that intervals will be reported alongside the rule's point estimates; benchmark-specific intervals do not quantify uncertainty in those averages.
+   Fix: Add 95% bootstrap intervals for R and D to Table 1, computing both quantities within each resample while retaining the registered equal benchmark weights and within-question pairing. Explain the resampling procedure for these aggregate intervals, and disclose any departure from the registered interval reporting.
+2. [paper_text.txt:147] Have you evaluated whether the conditions for valid confidence intervals are satisfied?
+   > I first averaged the results of repeated samples of the same question, then repeatedly drew questions with replacement, keeping the results of the models being compared together for each question drawn.
+   Problem: This appropriately preserves within-question dependence, but neither file evaluates whether questions are sufficiently independent or representative of a defined target population. The small competition benchmarks, potentially skewed token counts, fixed seed averages, and repeated use of set A also limit the coverage and scope of the intervals.
+   Fix: Add a paragraph defining the target of inference and assessing question independence, representativeness, small-sample reliability, and sensitivity to unusually long answers. State that these intervals resample observed question-level seed averages, do not separately estimate generation variability, and are not adjusted for adaptive reuse of set A.
+3. [paper_text.txt:146] Have you specified which distribution you are using to calculate the confidence intervals and explained why?
+   > Alongside these estimates I report 95% paired bootstrap intervals over questions, from 10,000 resamples.
+   Problem: The bootstrap distribution is identified, but the text does not explain why it is appropriate or specify how that distribution produces the interval endpoints. Percentile, basic, and bias-corrected bootstrap intervals can yield different bounds, so the reported procedure is not fully reproducible.
+   Fix: State the interval method actually used and how its endpoints were selected. Explain that resampling paired question-level results estimates the sampling distribution of accuracy differences and relative token reductions without imposing a normal or t distribution, while preserving the shared-question comparison.
+4. [paper_text.txt:222] Have you correctly explained the meaning of the confidence level (e.g., 95%) using an appropriate interpretation of probability?
+   > Table 1 gives all the results averaged across benchmarks, and Table 2 gives the results for each benchmark separately, along with their intervals (the ranges of uncertainty around the estimates).
+   Problem: Neither file explains what the 95% confidence level means. Calling the intervals ranges of uncertainty is reasonable, but does not establish the repeated-sampling interpretation or distinguish it from a probability assigned to the fixed parameter.
+   Fix: Add: "Under the sampling assumptions, repeating this sampling and interval-construction procedure would produce intervals containing the corresponding population quantity approximately 95% of the time; 95% is not a probability that the fixed quantity lies in this particular interval."
+5. [PREREG.md:164] Have you interpreted your confidence intervals correctly, being careful to avoid possible misinterpretations listed in the Common Pitfalls?
+   > ## Result 2 (2026-12-04, 18:28 PT): ours-tail kept the accuracy and missed the 10% bar
+   Problem: “Kept the accuracy” suggests established preservation, whereas the reported accuracy intervals allow both losses and gains. Meeting the point-estimate accuracy conditions does not demonstrate equivalence or establish that the true losses are within the registered tolerances.
+   Fix: Change the heading to "Result 2: ours-tail met the point-estimate accuracy conditions and missed the 10% bar" and use that distinction consistently in the paper and abstract. Add that the intervals do not establish preservation of accuracy within the registered tolerances.
+
+Already meets:
+- [paper_text.txt:326] Have you interpreted your confidence intervals correctly, being careful to avoid possible misinterpretations listed in the Common Pitfalls?: "The data therefore exclude a loss of zero but do not establish that the true loss exceeds the limit of 3."
+- [paper_text.txt:344] Have you interpreted the interval in a way that demonstrates why it’s meaningful or insightful for the purpose of the work, e.g., using it to address a research question?: "The fact that low effort met the rule therefore does not establish that it loses less than 1.5 points."
+- [paper_text.txt:294] Have you checked whether the null value lies inside the interval and explained what this suggests about statistical significance in the given context?: "On the second portion of MMLU-Pro it lost 1.8 points, and the interval around that loss excludes zero."
+- [paper_text.txt:325] The confidence interval is stated with numerical values only, neglecting to identify the units corresponding to the upper and lower bounds.: "The HMMT interval, which gives a range of losses consistent with the data, runs from −9.5 to −1.1 points."
+
+## #significance (gpt-6.1-sol, 34 s, 17026 tokens in, 1801 out)
+
+1. [paper_text.txt:240] The application does not control for the family-wise error rate when performing multiple tests.
+   > On all three benchmarks, the interval around the change in accuracy excludes zero.
+   Problem: The paper uses exclusion of zero from individual 95% intervals to make statistical claims across multiple benchmarks and comparisons, but reports no multiplicity adjustment. These intervals do not provide simultaneous 95% coverage, even though the ship rule itself is explicitly a point-estimate decision rather than a significance test.
+   Fix: Add: “The intervals are individual, unadjusted 95% intervals, not simultaneous intervals across benchmarks or models. Statements about exclusion of zero are descriptive and do not constitute family-wise-error-controlled conclusions.” If confirmatory significance claims are intended, define the comparison family and report multiplicity-adjusted tests or simultaneous intervals.
+2. [paper_text.txt:147] Have you effectively verified the assumptions underlying the statistical test you are using?
+   > I first averaged the results of repeated samples of the same question, then repeatedly drew questions with replacement, keeping the results of the models being compared together for each question drawn.
+   Problem: This correctly describes question-level pairing, but does not establish whether questions are sufficiently independent and representative of the population to which the intervals refer. The small, fixed competition sets and highly uneven token lengths also warrant checking the stability of the bootstrap intervals.
+   Fix: Add an uncertainty-analysis paragraph defining the target population and explaining the independence and representativeness assumptions. Report sensitivity checks for influential questions and bootstrap interval stability, especially for the 30- and 33-question mathematics benchmarks, and distinguish uncertainty over questions from uncertainty due to stochastic generations.
+3. [PREREG.md:233] The conclusions of the significance test are stated problematically, possibly with inappropriate levels of certainty (claiming to have proved one of the hypotheses true or false) or incorrectly suggesting a causal relationship.
+   > picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: The observed combination of shorter reasoning and lower accuracy does not establish that the removed thinking was necessary. Changing weights can affect accuracy through mechanisms other than the loss of particular reasoning tokens, and the second attempt did not show the same accuracy-loss pattern.
+   Fix: Replace the sentence spanning this line with: “On competition mathematics, attempts 1 and 3 reduced thinking and had lower observed accuracy, whereas attempt 2 changed both little. These comparisons do not establish whether the accuracy losses were caused by removing necessary reasoning or by other effects of the adapters.”
+4. [paper_text.txt:346] Have you correctly interpreted the results of the hypothesis test so that the conclusions and resulting insights are clearly communicated to your audience?
+   > I have disclosed every use after the first; reusing the set could only have made the adapters look better.
+   Problem: Repeated use can introduce optimistic selection, but it cannot only improve observed results; later adapters can also perform worse. The absolute wording overstates what disclosure and reuse imply about the direction of bias in this particular study.
+   Fix: Replace with: “I have disclosed every use after the first. Reusing set A creates a risk of optimistic selection, so later results on that set should not be treated as independent confirmation.”
+5. [paper_text.txt:142] Have you justified your choice of effect size to quantify practical significance and interpret it sufficiently?
+   > In words: R tells us what share of the original model’s thinking tokens the modified model saved, with each benchmark given equal weight, and D tells us how much accuracy changed on average, in percentage points.
+   Problem: The measures are defined and interpreted clearly, but their selection is not justified: equal weighting gives a small mathematics benchmark the same influence as 1,000 MMLU-Pro questions, and relative token savings need not equal overall token or latency savings. The practical basis for the 10%, 1.5-point, and 3-point thresholds is also unstated.
+   Fix: Add a paragraph explaining why each benchmark should receive equal weight, why relative token reduction and accuracy-point differences suit the intended use, and why the registered thresholds represent acceptable trade-offs. Describe the thresholds as author-chosen operational criteria if no external justification exists, and report absolute token savings or measured latency as supplementary quantities if available.
+6. [paper_text.txt:88] The application fails to effectively incorporate both practical and statistical significance, possibly including one without the other, or including both without recognizing how they should be used and interpreted together.
+   > The marks are point estimates; intervals exist for each benchmark only (Table 2).
+   Problem: The central practical decision depends on the cross-benchmark averages R and D, but uncertainty is reported only for their benchmark components. The limitations acknowledge this uncertainty, yet readers cannot directly assess how precisely the average effects lie relative to the registered thresholds.
+   Fix: Keep the registered point-estimate verdicts unchanged, but add supplementary intervals for R and D by resampling questions within each benchmark and recomputing the equally weighted averages. Label these analyses as added after registration and explain that they quantify uncertainty rather than redefine success.
+
+Already meets:
+- [paper_text.txt:326] Have you interpreted the p-value or other measure of statistical significance, and considered its meaning in the context of your research?: "The data therefore exclude a loss of zero but do not establish that the true loss exceeds the limit of 3."
+- [paper_text.txt:262] Have you determined and sufficiently interpreted the practical significance of the difference, effect, or pattern under study?: "On set A the second adapter changed average accuracy by −0.03 points, and the largest loss on any benchmark was 0.5."
+- [paper_text.txt:344] Have you correctly interpreted the results of the hypothesis test so that the conclusions and resulting insights are clearly communicated to your audience?: "The fact that low effort met the rule therefore does not establish that it loses less than 1.5 points."
+
+## #sampling (gpt-6.1-sol, 43 s, 16316 tokens in, 1968 out)
+
+1. [paper_text.txt:116] Have you selected the most suitable sampling method for the study context?
+   > I fixed test set A before making any measurements.
+   Problem: The files document the selected benchmarks and reproducible question draws, but do not justify why this combination is suitable for comparing adapters with the effort setting. Locking the selection prevents retrospective changes; it does not explain the strengths of the selection method.
+   Fix: Add a short Methods paragraph explaining the intended coverage of the mathematics and knowledge benchmarks, why complete competition sets were used alongside random subsets of larger benchmarks, and why these benchmark choices suit the stated comparison.
+2. [PREREG.md:232] Have you identified the potential limitations of your sampling method?
+   > On competition math the picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+   Problem: This interpretation exceeds the evidence from the small competition sets and is inconsistent with Attempt 2, which did not show an accuracy loss on AIME. The sampled results do not establish that the particular thinking removed was necessary.
+   Fix: Replace with: "On the deciding tests, Attempts 1 and 3 reduced thinking and lowered competition-mathematics accuracy; Attempt 2 did not show an accuracy loss on AIME. These results do not identify which removed thinking tokens were necessary."
+3. [paper_text.txt:118] Have you considered multistage sampling?
+   > I also reported results from IFBench [9], a test of whether the model follows instructions, but did not include it in the rule for passing.
+   Problem: The design selects benchmarks and then selects questions within some benchmarks, but neither file discusses the rationale for these levels of selection or whether sampling within subject areas was considered. This matters particularly for the large, multidisciplinary question pools.
+   Fix: Add a brief sampling-design discussion comparing the current fixed-benchmark, random-question approach with selecting questions within subject areas. Explain whether subject-level coverage matters for the intended benchmark averages and why the chosen approach was retained; no change to the registered analyses is required.
+
+Already meets:
+- [PREREG.md:27] Have you clearly defined the population, the experimental unit, and the sample?: "| MMLU-Pro | `TIGER-Lab/MMLU-Pro` test, 1,000 drawn with `random.Random(20261204).sample` | 1,000 | 1 | 32,768 tokens |"
+- [paper_text.txt:341] Have you identified the potential limitations of your sampling method?: "AIME 2026 has 30 problems and HMMT has 33, so the intervals span several points, and any judgment close to the threshold is uncertain."
+- [paper_text.txt:320] Have you discussed the representativeness of your sample?: "The finding is narrow: on Qwen4-35B-A3B, on these questions, I found no adapter (a trained addition to the model) worth using instead of a setting that can already be changed when making a request."
+- [paper_text.txt:336] The application has an obvious flaw in its sampling methods (e.g., using stratified sampling without a sampling frame; using an unethical sampling method; no justification or discussion of sample size).: "To test this decisively, I would need mathematics benchmarks several times larger than those used here."
+- [paper_text.txt:147] The application is clearly a pseudoreplication but does not attempt to mitigate it.: "I first averaged the results of repeated samples of the same question, then repeatedly drew questions with replacement, keeping the results of the models being compared together for each question drawn."
+- [paper_text.txt:121] In machine learning, after data collection, the next step is usually splitting the dataset into training, validation, and testing sets. However, sometimes simple random sampling is not the best approach to dividing the datapoints.: "None of the questions in set B appears in set A, among the practice problems or in the training data."
+vet-hc: prose review: 11 of 11 HCs reviewed, 44 finding(s)

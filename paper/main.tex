@@ -1,0 +1,180 @@
+% Draft of 5 December 2026, from PREREG.md and results/*.json. Not submitted anywhere.
+% Every result number is a macro from numbers.tex, written by make_tables.py. The figure comes from make_fig.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage{arxiv}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{caption}
+\input{numbers}
+
+\title{Three Attempts to Make an Open Reasoning Model Think Less Did No Better Than Its Own Effort Setting}
+
+\author{Carl Vincent Kho \\ Independent researcher; Somach Systems, Inc., San Francisco, CA, USA \\ carl@somach.life \textperiodcentered{} https://somach.life}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An open reasoning model may produce thousands of tokens (small pieces of text) as private reasoning before it answers a hard question.
+Several groups have published versions of these models that, after additional training, use fewer thinking tokens and get nearly as many questions right. I tried to make such a version of Qwen4-35B-A3B, an open model with 35 billion parameters (numerical values learned during training). Could I do better than simply turning the model's own reasoning effort setting from high to low?
+Before taking any measurements, I specified the test sets, the settings and what would count as success in a public file. To succeed, a model had to use at least \RuleMinCut{} fewer thinking tokens on average across three benchmarks (sets of test questions), lose at most \RuleMeanLoss{} points of accuracy on average and lose no more than \RuleOneLoss{} points on any one benchmark. Did any of my models meet this standard? None did.
+I trained an adapter, a small set of learned adjustments to the original model, on the model's shortest correct answers. It cut thinking by \OneCut{} and lost \OneAccAbs{} points of accuracy, even though the results on practice problems had led me to expect a small gain in accuracy. An adapter trained to shorten only answers for which the model spent unusually long reasoning lost no accuracy on average and cut thinking by \TwoCut. At 1.05 times its original strength, the same adapter cut thinking by \ThreeBCut{} on a fresh test set and lost \ThreeBAccAbs{} points of accuracy, with a loss of \ThreeBHmmtDiffAbs{} points on a benchmark of competition mathematics problems.
+Simply setting the unmodified model to low effort cut thinking by \LowACut{} and \LowBCut{} on the two test sets, at a cost of \LowAAccAbs{} and \LowBAccAbs{} points of accuracy, respectively. This meets the numerical requirements of the rule on \LowSetsMeeting.
+I studied one model, spent one day on the experiments and used small benchmarks that yielded estimates with wide intervals of uncertainty. These results do not establish that such adapters cannot work. They do suggest that when a model is published with the claim that it thinks less, it should be tested against the original model at a lower effort setting, on the same questions and with a rule for success specified before the tests.
+\end{abstract}
+
+\keywords{reasoning models \and thinking tokens \and reasoning effort \and pre-registration \and low-rank adapters \and negative result}
+
+\section{Introduction}
+
+On \hmmProblems{} practice problems, Qwen4-35B-A3B, an open model whose trained weights are publicly available, began a line of its private reasoning with the word ``Hmm'' \hmmCount{} times. Before the model gives an answer, it writes out some reasoning, which I will call its thinking. It writes this text in small units called tokens, and each token takes time to produce. Some of these lines catch a mistake the model has made. Others lead the model back to an answer it already had. Can the model do less of the latter without doing less of the former?
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{fig_tradeoff.pdf}
+\caption{Thinking saved against accuracy lost, each against the unmodified model at high effort and averaged over three benchmarks. Circles, squares and triangles are my three adapters; diamonds are the unmodified model at low effort. The shaded corner holds the two conditions of the pre-registered rule that these axes can show. A filled mark met all three conditions, including the one on the worst benchmark, and a hollow mark missed at least one. Attempt 3 was decided on set B. Low effort met the numbers on both sets, and each adapter missed at least one condition on its deciding set. The marks are point estimates; intervals exist for each benchmark only (Table~\ref{tab:detail}).}
+\label{fig:tradeoff}
+\end{figure}
+
+Several groups report that it can. BottleCap AI's ThinkingCap reports \capSecondCut{} fewer thinking tokens on the open model Qwen3.8-27B at a cost of \capSecondAcc{} points of accuracy \citep{bottlecap2026second}, and UkisAI's Swift reports up to \swiftHeadline{} fewer on the same model at a cost of less than one percent of accuracy \citep{ukisai2026swift}.
+
+There is already a setting for how much these models think. When asking the model a question, one can set \texttt{reasoning\_effort} to high or low, and the lower the setting, the less the model thinks \citep{qwen4card}. On the previous generation of models, this saved time at a considerable cost to accuracy. BottleCap AI measured the base model (the model before any of their additional training) at medium effort and found that it produced \capMediumCut{} fewer thinking tokens but lost \capMediumAcc{} points of accuracy \citep{bottlecap2026second}. On a set of test questions called GPQA-Diamond, UkisAI found that turning the base model's effort down to medium lowered its accuracy from \swiftGpqaBase{} to \swiftGpqaMedium{} \citep{ukisai2026swift}. In that case, a fine-tune, which means training the model further, was clearly preferable if it preserved accuracy.
+
+Qwen4-35B-A3B is a newer model, and its makers describe its thinking as ``markedly more concise across all effort levels, with the levels now clearly better separated'' \citep{qwen4card}. Is further training still the better choice? There are two things to establish: whether the model can be trained to produce fewer thinking tokens without losing accuracy when its effort setting is left at the default, and whether doing so yields a better trade between thinking tokens and accuracy than simply turning the setting down.
+
+I made three attempts in one day. For each attempt, I specified what would count as success before running any of the test questions. All three attempts failed to meet their criteria, whereas changing the effort setting met the specified thresholds on both test sets (Figure~\ref{fig:tradeoff}). The interventions are my own and do not reproduce the training procedure of ThinkingCap or Swift. I conducted this work independently of UkisAI, BottleCap AI and the Qwen team, and the models I release with this work are not versions of their models.
+
+\section{Methods}
+
+\subsection{The model and the two locked test sets}
+
+Every model in this study is Qwen4-35B-A3B \citep{qwen4card} at one fixed revision (a particular saved version of the model). I ran the models using vLLM \citep{kwon2023vllm}, the software that runs the model and generates its answers, from one fixed container image, so the software environment did not change. I used the sampling settings that the model's makers recommend for thinking, which govern how the model chooses each successive piece of text. What counts as thinking? I counted the tokens, or pieces of text, that the model generated before the marker that closes its thinking, using the model's own rules for dividing text into tokens. The model's default effort setting is high, and I tested every adapter (a small addition to the model's weights) at that setting.
+
+I fixed test set A before making any measurements. It contains \OneGpqaN{} questions from GPQA-Diamond \citep{rein2023gpqa}, each sampled four times, \OneAimeN{} problems from AIME 2026 as distributed by MathArena \citep{balunovic2025matharena}, each sampled eight times, and \OneMmluN{} randomly drawn MMLU-Pro questions \citep{wang2024mmlupro}, each sampled once. I also reported results from IFBench \citep{pyatkin2025ifbench}, a test of whether the model follows instructions, but did not include it in the rule for passing. I registered test set B later, for the reason given in Section~\ref{sec:departures}. It contains \ThreeBSgpqaN{} hard SuperGPQA questions \citep{du2025supergpqa}, each sampled twice, the \HmmtProblems{} problems of HMMT February 2026 \citep{balunovic2025matharena}, each sampled eight times, and a second sample of \ThreeBMmluBN{} MMLU-Pro questions. None of the questions in set B appears in set A, among the practice problems or in the training data. If the model ran out of its allotted tokens before finishing an answer, I counted the answer as wrong.
+
+\subsection{The rule fixed in advance}
+
+For a benchmark $b$ (a test of the model's performance), let $\bar{T}_b$ be the mean number of thinking tokens and $a_b$ the accuracy in percent. I defined the quantities to be averaged as follows:
+\begin{equation}
+R = \frac{1}{3}\sum_{b=1}^{3}\left(1 - \frac{\bar{T}_b^{\,\mathrm{model}}}{\bar{T}_b^{\,\mathrm{base}}}\right),
+\qquad
+D = \frac{1}{3}\sum_{b=1}^{3}\left(a_b^{\mathrm{model}} - a_b^{\mathrm{base}}\right).
+\end{equation}
+In words: $R$ tells us what share of the original model's thinking tokens the modified model saved, with each benchmark given equal weight, and $D$ tells us how much accuracy changed on average, in percentage points. A model passes only if $R$ is at least \RuleMinCut, $D$ is no lower than $-\RuleMeanLoss$, and accuracy on no single benchmark falls by more than \RuleOneLoss{} points. I call this the ship rule. If a model failed it, I would not describe the model as efficient. The three thresholds are my own working criteria for a trade worth publishing, and they have no outside justification.
+
+I applied the rule to the point estimates, the values calculated from the observed results. Alongside these estimates I report 95\% paired bootstrap intervals over questions, from 10,000 resamples, taking the 2.5th and 97.5th percentiles. Each interval stands alone and is not adjusted for the number of comparisons, so a statement that an interval excludes zero is a description, not a test. I first averaged the results of repeated samples of the same question, then repeatedly drew questions with replacement, keeping the results of the models being compared together for each question drawn. In the same file, I registered a baseline for comparison: the unmodified model answering the same questions at low effort.
+
+\subsection{The four interventions}
+
+I made all tuning decisions using practice problems that appear in neither test set. The training data came from a third pool containing \poolMath{} mathematics problems and \poolMmlu{} MMLU-Pro questions, none of which appears in either test set.
+
+\paragraph{A weight edit with no training.} A model's internal state is a set of numbers that represents what the model has computed so far. Removing a particular direction in this space can stop the model from refusing requests \citep{arditi2024refusal}. I tried the same procedure on the tendency to check an answer again. To find the direction, I took the average internal state just before a thinking step that begins with a word such as ``Wait'' or ``Hmm'' and subtracted the average internal state just before an ordinary thinking step. Each weight table $W$ that writes into that state was replaced by $W' = W - s\,BB^{\top}W$, where $B$ holds the direction and $s$ determines the strength of the edit. In words: I found the part of what the layer would normally write that points along the direction I had identified, multiplied it by $s$, and subtracted it from what the layer writes.
+
+\paragraph{Attempt 1, the shortest correct answers.} I had the unmodified model answer each training problem eight times, twice at high effort and six times at low. For each problem, I kept the finished correct answer that used the fewest thinking tokens. This gave me \setBExamples{} examples, on which I trained a low-rank adapter \citep{hu2021lora}. A low-rank adapter learns a change to the model's weights using smaller tables of numbers rather than learning every weight separately. Its strength determines how much of the learned change I add to the original weights. I chose the strength of this adapter, \devBPickScale, using the practice problems.
+
+\paragraph{Attempt 2, trimming only the runaway answers.} In constructing the second training set, I left answers with fewer than \tailPoolCut{} thinking tokens as they were. For each longer answer, I stopped the thinking at several points and had the unmodified model produce an answer three times from each point. I shortened the answer to the earliest point at which all three answers were correct. Of the \setTExamples{} examples, \setTAnchors{} were left unchanged and \setTTrimmed{} were correct answers whose thinking I shortened. A further \setTWrongTrimmed{} were originally wrong but could be shortened to a point from which the model answered correctly, and I kept \setTKeptWhole{} in full because I found no such point. I added the adapter to the model's weights at strength 1.0 without tuning that value.
+
+\paragraph{Attempt 3, the same adapter slightly stronger.} For the third model, I used the adapter from the second attempt and changed its strength to \devTPickScale, a value I chose using the practice problems. Before running any test question on a model, I fixed its weights and recorded the hash of its file (a fingerprint of the file's contents) in the public record.
+
+\subsection{Where I departed from the plan}
+\label{sec:departures}
+
+The record has seven dated amendment entries, which I summarize here as five changes. Every change that governs a run was written before that run. The last amendment also records two things already done, the decision to publish and a check of the grading.
+\begin{enumerate}
+\item I withdrew the weight edit before testing and replaced it with the first adapter. I moved the planned addition of OpenUncensored's refusal edit \citep{openuncensored2026qwen4} into a separate, secondary experimental condition.
+\item After the first adapter failed, I declared that I would look at the results on set A a second time and tested a second model on it.
+\item By then I had used set A twice, so I registered set B before running any model on it. The amendment allowed one further model. I would judge it on set B alone, though I would also test it on set A as a third look.
+\item I published the third model despite its failure and stated that it had failed in the opening lines of its model card, the document that describes the model. In the same amendment, before carrying out the relevant runs, I registered one more secondary experimental condition: the third model with the refusal edit added.
+\item A late check revealed that the code for grading mathematics answers could fall back to comparing the text of the answers directly. I graded the answers again using the stricter grader, which changed \regradeChanged{} of \regradeTotal{} grades.
+\end{enumerate}
+
+\section{Results}
+
+Table~\ref{tab:summary} gives the three attempts and the low-effort baseline averaged across benchmarks, and Table~\ref{tab:detail} gives the same comparisons for each benchmark separately, along with their intervals (the ranges of uncertainty around the estimates). The comparisons that involve the refusal edit are reported in the text only.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{The three attempts and the low-effort baseline, averaged over the three accuracy benchmarks of the test set. Thinking cut is $R$, mean accuracy is $D$ in points, and worst accuracy is the largest loss on one benchmark. The last column applies the ship rule to the point estimates; only the deciding runs carried a verdict.}
+\label{tab:summary}
+\input{tab_summary}
+\end{table}
+
+\subsection{Removing the re-check direction made the thinking longer (exploratory)}
+
+Did changing the model's weights to remove the re-check direction, a direction in its internal representations associated with checking its work again, make it think less? It made it think more. On the practice problems, removing the direction made thinking \editLongerLo{} to \editLongerHi{} longer. Reversing the direction tripled the thinking and brought accuracy on competition problems down from about \editFlipFrom{} to \editFlipTo. I withdrew the edit without running it on a test set. One possibility is that the model checks its work again partly to find out whether it has finished. Nothing in this experiment tests that explanation. A published study used steering, a method that weakens the direction at selected stages of the model as it produces an answer, and reported \reflSteerCut{} fewer reasoning tokens (pieces of text produced while working out an answer) on average for older Qwen models \citep{hu2026reflection}.
+
+\subsection{Attempt 1 cut a third of the thinking and lost too much accuracy}
+
+The shortest-answer adapter, a trained adjustment to the model that favors shorter answers, failed. On set A it used \OneCut{} fewer thinking tokens and was \OneAccAbs{} points less accurate on average, against an allowed loss of \RuleMeanLoss. Accuracy on AIME 2026 fell from \OneAimeAccBase{} to \OneAimeAccOurs. On all three benchmarks, the interval around the change in accuracy excludes zero. The practice problems had led me to expect a change of \devBPickAcc{} points, and even a harder practice set that I put together after the failure predicted a change of \devBHarderAcc. I had tried \devBSettings{} strengths of the adapter on the practice problems and kept the one that performed best on those problems. That may partly explain why the practice results were misleading.
+
+\subsection{A few runaway answers hold most of the thinking (exploratory)}
+
+Where does most of the thinking happen? In relatively few answers. On the practice competition problems, the \tailAimeShare{} of answers longer than \tailAimeCut{} tokens accounted for \tailAimeHold{} of all thinking tokens. The same pattern appeared in the pool of answers used for training, where the \tailPoolShare{} of answers longer than \tailPoolCut{} tokens accounted for \tailPoolHold. The first adapter had shortened the ordinary answers instead. On GPQA-Diamond it reduced the median answer, the answer in the middle when ordered by length, from \OneGpqaMedBase{} to \OneGpqaMedOurs{} thinking tokens. It cut more than half the thinking from answers that were already short.
+
+\subsection{Attempt 2 kept the accuracy and missed the bar on thinking}
+
+Did the adapter trained to shorten only the unusually long answers pass? It failed for the opposite reason. On set A the second adapter changed average accuracy by \TwoAccFine{} points, and the largest loss on any benchmark was \TwoWorstAbs. Both accuracy conditions were met. The adapter used \TwoCut{} fewer thinking tokens, short of the required reduction of \RuleMinCut. Only on GPQA-Diamond was there a clear reduction: \TwoGpqaCut{}, with an interval from \TwoGpqaCutLo{} to \TwoGpqaCutHi. The reduction on AIME 2026 was \TwoAimeCut{} and on MMLU-Pro it was \TwoMmluCut, with both intervals including zero. The median answer on GPQA-Diamond was no shorter. A lower mean with an unchanged median is what shortening only the long answers would produce, which is what I had trained the adapter to do.
+
+\subsection{Attempt 3 failed on the fresh test set}
+
+The third model came from the hope that there was a setting along a steep curve at which thinking would fall enough before accuracy fell too far. On the practice problems the second adapter at strength 1.0 reduced thinking by \devTOneCut{} at a cost of \devTOneAcc{} points. At \devTPickScale{} the reduction was \devTPickCut{} for a cost of \devTPickAcc, and at 1.1 it was \devTElevenCut{} for \devTElevenAcc. At 1.2 the reduction was \devTTwelveCut{} for \devTTwelveAcc, and at 1.5 it was \devTTopCut{} for \devTTopAcc{} (exploratory). A strength of 1.0 did not save enough thinking, and at 1.1 the loss in accuracy was already greater than the rule permits. The strength of \devTPickScale{} was the only setting I had measured between them.
+
+Did the model pass on set B? No. It used \ThreeBCut{} fewer thinking tokens and lost \ThreeBAccAbs{} points in average accuracy. On HMMT February 2026 alone it was \ThreeBHmmtDiffAbs{} points less accurate, with an interval from \ThreeBHmmtDiffLo{} to \ThreeBHmmtDiffHi. On set A, where it was the third model to be tested on the same questions, it used \ThreeACut{} fewer tokens at a cost of \ThreeAAccAbs{} points. Those results meet the numerical requirements of the rule. Across the two sets, the model was within a point of the unmodified model on \ThreeWithinPoint{} of \ThreeBenchTotal{} accuracy benchmarks and used \ThreeWithinCutLo{} to \ThreeWithinCutHi{} fewer thinking tokens on those benchmarks. Its accuracy was clearly worse on the sixth. I had specified in advance that the verdict would come from set B. The model failed.
+
+\subsection{The effort setting met the numbers of the rule on both test sets}
+
+What if I had left the model unchanged and simply asked it to think less through its effort setting? No adapter clearly outperformed that approach. Compared with the same model at high effort, the model at low effort used \LowACut{} fewer thinking tokens on set A at a cost of \LowAAccAbs{} points, and \LowBCut{} fewer on set B at a cost of \LowBAccAbs{} points. No benchmark on set B lost more than \LowBWorstAbs. Set B was the only set whose questions I had not used to guide the choice of any adapter. On that set, low effort saved more thinking than the third model and cost less accuracy. On set A the third model lost less accuracy than low effort for a similar reduction in thinking, but this was the third time I had tested an adapter on those questions. Low effort came with a cost of its own. On the second portion of MMLU-Pro it lost \LowBMmluBDiffAbs{} points, and the interval around that loss excludes zero.
+
+Changing the effort setting saved thinking on different problems than changing the weights did. Low effort reduced thinking by \LowAMmluCut{} on MMLU-Pro and \LowBSgpqaCut{} on SuperGPQA. On AIME 2026 the reduction was only \LowAAimeCut{}, and on HMMT there was no reduction at all. The first adapter reduced thinking on AIME 2026 by \OneAimeCut{} and lost \OneAimeDiffAbs{} points there. The third reduced thinking on HMMT by \ThreeBHmmtCut{} and lost \ThreeBHmmtDiffAbs{} points. The effort setting largely spared the thinking that the model did on competition mathematics. The adapters did not.
+
+There were two other results. The refusal edit, a change to the model's weights intended to make it less likely to refuse a request, made thinking \OuCutAbs{} longer on set A when applied without an adapter, and changed accuracy by \OuAcc{} points. I also reduced the output weights, the numbers the model uses to score possible next tokens, for \rowTokens{} tokens that begin a re-check. Reducing these weights to \rowScaleMild{} or \rowScaleHard{} of their original size changed thinking by a few percent on the practice problems. At \rowScaleHard{} the edit cost about \rowAimeCost{} points on the competition problems.
+
+What happened to the reduction in thinking when I added the refusal edit to the third model? It disappeared. I ran the combined model once on each test set. Its IFBench answers were generated and sealed but not scored, because the machine that held the scoring setup had already been deleted. It refused \refusalUnc{} of \refusalPrompts{} prompts that I had kept fixed, compared with \refusalBase{} for the unmodified model and \refusalOu{} for the published refusal edit. Compared with the unmodified model, the combined model used \UncBCut{} fewer thinking tokens on set B and was \UncBAccAbs{} points less accurate, with accuracy on HMMT down \UncBWorstAbs. On set A it used \UncACut{} fewer thinking tokens at a cost of \UncAAccAbs{} points. The refusal edit had added back the thinking that the adapter had removed. A person choosing between two uncensored models would make a different comparison: on set A the combined model used \UncOuCut{} fewer thinking tokens than the model with the refusal edit alone, at a cost of \UncOuAccAbs{} points. This last comparison is secondary and comes from the fourth use of those questions.
+
+\section{Discussion}
+
+Three ways of teaching the model to think less at its default setting failed to meet a rule whose numbers the model met when I lowered its own effort setting. The finding is narrow: on Qwen4-35B-A3B, on these questions, none of my three adapters (trained additions to the model) met the rule on its deciding test set, and a setting that can already be changed when making a request met its numbers on both. That does not show that low effort is the better choice for every task. This does not contradict the earlier reports, which studied an older model on which lowering the effort setting cost about nine points \citep{bottlecap2026second}. The difference may lie in the base model itself: its makers report that the effort levels now differ more clearly from one another \citep{qwen4card}.
+
+Did the third model fail on set B because of one benchmark of \HmmtProblems{} problems? Arithmetically, yes. The HMMT interval, which gives a range of losses consistent with the data, runs from \ThreeBHmmtDiffLo{} to \ThreeBHmmtDiffHi{} points. The data therefore exclude a loss of zero but do not establish that the true loss exceeds the limit of \RuleOneLoss. What matters for interpreting this result is that I fixed the rule, chose set B as the set on which to judge success, and settled on the model before running the experiment. Had I chosen the rule afterwards, I could have made almost any row of Table~\ref{tab:summary} pass or fail.
+
+The practice problems were the weakest part of the method. Twice they suggested that the first model would become more accurate, and it went on to lose \OneAccAbs{} points. For the third model, they predicted a reduction in thinking of \devTPickCut{} and a change in accuracy of \devTPickAcc{}; on set B, those figures were \ThreeBCut{} and \ThreeBAcc. Only the second model, for which I did not adjust the strength of the intervention, performed as the practice problems predicted.
+
+What might have worked? I can only speculate. Most of the losses occurred on competition mathematics problems, so it might be possible to preserve the saving by shortening long answers except when the model is solving such problems. To test this decisively, I would need mathematics benchmarks several times larger than those used here. An interval \ThreeBHmmtDiffWidth{} points wide cannot tell me whether the loss is small or large.
+
+\paragraph{Limitations.} I studied one model and one family of interventions, so the results say nothing about other models or other methods. The study took one day, and I did all the work myself, from building the models to adjusting their settings and scoring their answers. The benchmarks are small. AIME 2026 has \OneAimeN{} problems and HMMT has \HmmtProblems, so the intervals span several points, and any judgment close to the threshold is uncertain. This applies as much to the low effort setting as it does to the adapters. The rule uses point estimates, which are the measured values rather than the ranges of values consistent with the data. The fact that low effort met the rule therefore does not establish that it loses less than \RuleMeanLoss{} points. I used set A three times for the adapters and once more in the additional experiment involving an edit to the model's refusals. I have disclosed every use after the first. Reusing the set risks favoring later models, so its later results are not fresh confirmation. I chose the strength of the third model from a steep curve based on five noisy measurements.
+
+\paragraph{Conclusion.} Anyone publishing a modification that makes a model with an effort setting think less should also report how the unmodified model performs at a lower effort setting on the same questions. Both the questions and the standard for success should be fixed before measuring performance. The practice problems made my results look better than they were twice. The model wrote ``Hmm'' \hmmCount{} times. These three attempts did not establish which of those it could do without.
+
+\section*{Data and code availability}
+
+The code, the dated pre-registration, the result files and the hashes of the sealed outputs are at \url{https://github.com/CarlKho-Minerva/qwen4-short-thinking}. The third model, whose card states that it failed the ship rule, is at \url{https://huggingface.co/lowattnspan/Qwen4-35B-A3B-TLDR}, and the version with the refusal edit is beside it under the same name with \texttt{-Uncensored} added.
+
+\section*{Use of AI assistance}
+
+I used generative AI tools, among them Claude to help write the code and draft the text and ChatGPT to edit the prose, and I take responsibility for the content.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.85}
+\caption{Every benchmark of the comparisons in Table~\ref{tab:summary}, against the unmodified model at high effort on the same questions, with 95\% paired bootstrap intervals over questions. Accuracy differences are in points. IFBench is not part of the ship rule.}
+\label{tab:detail}
+\input{tab_detail}
+\end{table}
+
+{\footnotesize
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+}
+
+\end{document}

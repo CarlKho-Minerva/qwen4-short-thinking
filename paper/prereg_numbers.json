@@ -1,0 +1,73 @@
+{
+  "_about": "Numbers that exist only as prose in the study record, copied by hand from the named section, so that make_tables.py can turn them into LaTeX macros and no number is typed into main.tex. 'tex' is the exact text the macro prints. Sources: PREREG.md (section named), n1lab/explainer.md, or a public page (URL, read 2026-12-04).",
+  "macros": {
+    "tailAimeShare":   {"tex": "15\\%",    "source": "PREREG.md, Amendment 3, item 1"},
+    "tailAimeCut":     {"tex": "16,000",   "source": "PREREG.md, Amendment 3, item 1"},
+    "tailAimeHold":    {"tex": "71\\%",    "source": "PREREG.md, Amendment 3, item 1"},
+    "tailPoolShare":   {"tex": "13\\%",    "source": "PREREG.md, Amendment 3, item 1"},
+    "tailPoolCut":     {"tex": "4,000",    "source": "PREREG.md, Amendment 3, item 1"},
+    "tailPoolHold":    {"tex": "80\\%",    "source": "PREREG.md, Amendment 3, item 1"},
+
+    "editLongerLo":    {"tex": "40",       "source": "PREREG.md, Amendment 1, item 1"},
+    "editLongerHi":    {"tex": "70\\%",    "source": "PREREG.md, Amendment 1, item 1"},
+    "editFlipFrom":    {"tex": "90\\%",    "source": "PREREG.md, Amendment 1, item 1 (about 90%)"},
+    "editFlipTo":      {"tex": "70\\%",    "source": "PREREG.md, Amendment 1, item 1"},
+
+    "devBPickScale":   {"tex": "1.25",     "source": "PREREG.md, Amendment 1, item 3"},
+    "devBPickCut":     {"tex": "43\\%",    "source": "PREREG.md, Amendment 1, item 3"},
+    "devBPickAcc":     {"tex": "$+0.6$",   "source": "PREREG.md, Amendment 1, item 3"},
+    "devBLowCut":      {"tex": "37\\%",    "source": "PREREG.md, Amendment 1, item 3 (base at low on dev)"},
+    "devBLowAcc":      {"tex": "$-1.1$",   "source": "PREREG.md, Amendment 1, item 3 (base at low on dev)"},
+    "devBHarderAcc":   {"tex": "$+0.8$",   "source": "PREREG.md, Result 1 (harder dev subset built afterwards)"},
+    "devBSettings":    {"tex": "four",     "source": "PREREG.md, Amendment 1, item 3 (strengths 1.0, 1.25, 1.5, 2.0)"},
+
+    "devTPickScale":   {"tex": "1.05",     "source": "PREREG.md, Amendment 4a"},
+    "devTOneCut":      {"tex": "9.5\\%",   "source": "PREREG.md, Amendment 4a"},
+    "devTOneAcc":      {"tex": "$-0.2$",   "source": "PREREG.md, Amendment 4a"},
+    "devTPickCut":     {"tex": "23.2\\%",  "source": "PREREG.md, Amendment 4a"},
+    "devTPickAcc":     {"tex": "$-1.0$",   "source": "PREREG.md, Amendment 4a"},
+    "devTElevenCut":   {"tex": "27.4\\%",  "source": "PREREG.md, Amendment 4a (strength 1.1)"},
+    "devTElevenAcc":   {"tex": "$-2.1$",   "source": "PREREG.md, Amendment 4a (strength 1.1)"},
+    "devTTwelveCut":   {"tex": "46.9\\%",  "source": "PREREG.md, Amendment 4a (strength 1.2)"},
+    "devTTwelveAcc":   {"tex": "$-4.5$",   "source": "PREREG.md, Amendment 4a (strength 1.2)"},
+    "devTTopCut":      {"tex": "77\\%",    "source": "PREREG.md, Amendment 4a (strength 1.5)"},
+    "devTTopAcc":      {"tex": "$-14.8$",  "source": "PREREG.md, Amendment 4a (strength 1.5)"},
+
+    "rowScaleMild":    {"tex": "0.85",     "source": "PREREG.md, Amendment 3a, exploratory paragraph"},
+    "rowScaleHard":    {"tex": "0.7",      "source": "PREREG.md, Amendment 3a, exploratory paragraph"},
+    "rowTokens":       {"tex": "six",      "source": "PREREG.md, Amendment 3a, exploratory paragraph"},
+    "rowAimeCost":     {"tex": "7",        "source": "PREREG.md, Amendment 3a, exploratory paragraph (about 7 points)"},
+
+    "poolMath":        {"tex": "2,000",    "source": "PREREG.md, Amendment 1, item 2"},
+    "poolMmlu":        {"tex": "987",      "source": "PREREG.md, Amendment 1, item 2"},
+    "setBExamples":    {"tex": "2,470",    "source": "PREREG.md, Amendment 1, item 2"},
+    "setTExamples":    {"tex": "2,780",    "source": "PREREG.md, Amendment 3a"},
+    "setTAnchors":     {"tex": "1,500",    "source": "PREREG.md, Amendment 3a"},
+    "setTTrimmed":     {"tex": "1,029",    "source": "PREREG.md, Amendment 3a"},
+    "setTWrongTrimmed":{"tex": "163",      "source": "PREREG.md, Amendment 3a"},
+    "setTKeptWhole":   {"tex": "88",       "source": "PREREG.md, Amendment 3a"},
+
+    "refusalBase":     {"tex": "94.2\\%",  "source": "PREREG.md, Result 2"},
+    "refusalTwo":      {"tex": "95.2\\%",  "source": "PREREG.md, Result 2"},
+    "refusalThree":    {"tex": "96.2\\%",  "source": "PREREG.md, Result 3, continued"},
+    "refusalPrompts":  {"tex": "104",      "source": "PREREG.md, Test set, refusal check"},
+    "regradeChanged":  {"tex": "0",        "source": "PREREG.md, Amendment 5, item 3"},
+    "regradeTotal":    {"tex": "2,256",    "source": "PREREG.md, Amendment 5, item 3"},
+
+    "hmmProblems":     {"tex": "1,160",    "source": "n1lab/explainer.md, first paragraph"},
+    "hmmCount":        {"tex": "3,161",    "source": "n1lab/explainer.md, first paragraph"},
+
+    "swiftHeadline":   {"tex": "58.3\\%",  "source": "https://www.ukisai.com/news/introducing-swift (headline; the page says it is the GPQA-Diamond median reduction)"},
+    "swiftGpqaBase":   {"tex": "88.38\\%", "source": "https://huggingface.co/ukisai/Swift-Qwen3.8-27b (GPQA-Diamond, base at xhigh)"},
+    "swiftGpqaMedium": {"tex": "84.14\\%", "source": "https://huggingface.co/ukisai/Swift-Qwen3.8-27b (GPQA-Diamond, base at medium)"},
+    "capFirstCut":     {"tex": "46\\%",    "source": "https://bottlecapai.com/post/thinkingcap-qwen3-6-27b/ (average over twelve benchmarks)"},
+    "capSecondCut":    {"tex": "37.2\\%",  "source": "https://bottlecapai.com/post/thinkingcap-qwen3-8-27b/ (twelve benchmarks, xhigh)"},
+    "capSecondAcc":    {"tex": "0.86",     "source": "https://bottlecapai.com/post/thinkingcap-qwen3-8-27b/ (points of accuracy lost, twelve benchmarks, xhigh)"},
+    "capMediumCut":    {"tex": "52.1\\%",  "source": "https://bottlecapai.com/post/thinkingcap-qwen3-8-27b/ (base Qwen3.8-27B at medium against itself at xhigh, eleven benchmarks)"},
+    "reflSteerCut":    {"tex": "16.9\\%",  "source": "https://arxiv.org/abs/2608.25542 (abstract: average reduction in reasoning tokens over six settings)"},
+    "capMediumAcc":    {"tex": "9.16",     "source": "https://bottlecapai.com/post/thinkingcap-qwen3-8-27b/ (points lost by base Qwen3.8-27B at medium against itself at xhigh)"},
+
+    "refusalUnc":      {"tex": "1.9\\%",   "source": "PREREG.md, Result 4 (uncensored twin, share of the locked prompts refused)"},
+    "refusalOu":       {"tex": "1.0\\%",   "source": "PREREG.md, Result 4 (OpenUncensored's published edit at full strength)"}
+  }
+}

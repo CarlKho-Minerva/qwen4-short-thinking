@@ -1,0 +1,92 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arditi et~al.(2024)Arditi, Obeso, Syed, Paleka,
+  et~al.]{arditi2024refusal}
+Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, et~al.
+\newblock Refusal in language models is mediated by a single direction, 2024.
+\newblock arXiv:2406.11717.
+
+\bibitem[Balunovi{\'c} et~al.(2025)Balunovi{\'c}, Dekoninck, Petrov,
+  Jovanovi{\'c}, and Vechev]{balunovic2025matharena}
+Mislav Balunovi{\'c}, Jasper Dekoninck, Ivo Petrov, Nikola Jovanovi{\'c}, and
+  Martin Vechev.
+\newblock {MathArena}: Evaluating {LLMs} on uncontaminated math competitions,
+  2025.
+\newblock arXiv:2505.23281.
+
+\bibitem[{BottleCap AI}(2026)]{bottlecap2026second}
+{BottleCap AI}.
+\newblock {ThinkingCap-Qwen3.8-27B}: The same answers, 37\% less thinking.
+\newblock Blog post, 2026.
+\newblock \url{https://bottlecapai.com/post/thinkingcap-qwen3-8-27b/}, read 4
+  December 2026.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, et~al.]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, et~al.
+\newblock {LoRA}: Low-rank adaptation of large language models, 2021.
+\newblock arXiv:2106.09685.
+
+\bibitem[Hu et~al.(2026)Hu, Wen, Liu, Shen, and Yang]{hu2026reflection}
+Jiarui Hu, Zhiyuan Wen, Xiaoyun Liu, Jiaxing Shen, and Yu~Yang.
+\newblock Reflection steering: Disentangling reflection from reasoning in
+  activation space for token-efficient inference, 2026.
+\newblock arXiv:2608.25542.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, et~al.]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, et~al.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}, 2023.
+\newblock arXiv:2309.06180.
+
+\bibitem[{M-A-P Team} et~al.(2025){M-A-P Team}, Du, Yao, Ma,
+  et~al.]{du2025supergpqa}
+{M-A-P Team}, Xinrun Du, Yifan Yao, Kaijing Ma, et~al.
+\newblock {SuperGPQA}: Scaling {LLM} evaluation across 285 graduate
+  disciplines, 2025.
+\newblock arXiv:2502.14739.
+
+\bibitem[{OpenUncensored}(2026)]{openuncensored2026qwen4}
+{OpenUncensored}.
+\newblock {Qwen4 35B A3B Uncensored}.
+\newblock Model card, Hugging Face, 2026.
+\newblock \url{https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored},
+  read 4 December 2026.
+
+\bibitem[Pyatkin et~al.(2025)Pyatkin, Malik, Graf, Ivison,
+  et~al.]{pyatkin2025ifbench}
+Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, et~al.
+\newblock Generalizing verifiable instruction following, 2025.
+\newblock arXiv:2507.02833.
+
+\bibitem[{Qwen Team}(2026)]{qwen4card}
+{Qwen Team}.
+\newblock {Qwen4-35B-A3B}.
+\newblock Model card, Hugging Face, 2026.
+\newblock \url{https://huggingface.co/Qwen/Qwen4-35B-A3B}, read 4 December
+  2026.
+
+\bibitem[Rein et~al.(2023)Rein, Hou, Stickland, Petty, et~al.]{rein2023gpqa}
+David Rein, Betty~Li Hou, Asa~Cooper Stickland, Jackson Petty, et~al.
+\newblock {GPQA}: A graduate-level {Google}-proof {Q\&A} benchmark, 2023.
+\newblock arXiv:2311.12022.
+
+\bibitem[{UkisAI}(2026)]{ukisai2026swift}
+{UkisAI}.
+\newblock {Swift-Qwen3.8-27B}.
+\newblock Model card, Hugging Face, 2026.
+\newblock \url{https://huggingface.co/ukisai/Swift-Qwen3.8-27b}, read 4
+  December 2026.
+
+\bibitem[Wang et~al.(2024)Wang, Ma, Zhang, Ni, Chandra,
+  et~al.]{wang2024mmlupro}
+Yubo Wang, Xueguang Ma, Ge~Zhang, Yuansheng Ni, Abhranil Chandra, et~al.
+\newblock {MMLU-Pro}: A more robust and challenging multi-task language
+  understanding benchmark, 2024.
+\newblock arXiv:2406.01574.
+
+\end{thebibliography}

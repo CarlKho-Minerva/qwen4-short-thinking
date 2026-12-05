@@ -289,3 +289,12 @@ not scored, because the scoring environment was on a box that had been deleted. 
 Sealed file hashes: test A aime `e4d73abc...`, gpqa `b194d247...`, ifbench `62b7bb1e...`, mmlupro `8d891d2c...`,
 refusal `8de87fae...`; test B hmmt `6aaeb681...`, mmlupro `6d94bda4...`, supergpqa `306a594d...` (full values in
 `results/uncensored/SEALED_SHA256SUMS`).
+
+## Note on Result 3 (2026-12-05, 00:07 PT): one sentence there says more than the data show
+
+Result 3 ends with "On competition math the picture is the same in every attempt: the thinking that our adapters
+remove is thinking the model needed." A review of the paper draft pointed out that this overstates it, and the
+review is right. Attempts 1 and 3 reduced thinking on their deciding competition-math benchmarks and lost accuracy
+there. Attempt 2 changed neither by much on AIME. These comparisons do not show which thinking the model needed,
+because an adapter changes more than the length of the thinking. The sentence is left in place above as it was
+written; this note is the correction. No number changes.

@@ -1,0 +1,14 @@
+% Written by make_tables.py. Do not edit by hand.
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}clrrrl@{}}
+\toprule
+Compared with the base model at high effort & Set & Status of the run & Thinking cut & Mean acc. & Worst acc. & Rule's numbers \\
+\midrule
+Attempt 1: shortest-correct adapter, strength 1.25 & A & first look, deciding & 34.7\% & $-3.4$ & $-5.0$ & not met \\
+Attempt 2: tail-trim adapter, strength 1.0 & A & second look, deciding & 8.1\% & $-0.0$ & $-0.5$ & not met \\
+Attempt 3: tail-trim adapter, strength 1.05 & B & first look, deciding & 15.9\% & $-2.0$ & $-5.3$ & not met \\
+Attempt 3: tail-trim adapter, strength 1.05 & A & third look, not deciding & 20.5\% & $-0.5$ & $-0.8$ & met \\
+\midrule
+Base model at low effort & A & registered baseline & 21.6\% & $-1.1$ & $-1.3$ & met \\
+Base model at low effort & B & registered baseline & 22.5\% & $-1.3$ & $-1.9$ & met \\
+\bottomrule
+\end{tabular}

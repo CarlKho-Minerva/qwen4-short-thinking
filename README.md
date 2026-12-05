@@ -42,7 +42,8 @@ with a `-GGUF` repo.
 
 | File | What it does |
 |---|---|
-| `PREREG.md` | The pre-registration, five amendments and three results, in the order they happened |
+| `PREREG.md` | The pre-registration, its amendments and four results, in the order they happened |
+| `paper/main.pdf` | An eight-page write-up of the whole thing (a draft, not yet on arXiv); `paper/build.sh` rebuilds it from the result files |
 | `data_prep.py`, `data_prep_b.py` | Build test sets A and B and the practice sets, with SHA-256 hashes in `data/` |
 | `gen.py` | Runs a model with vLLM; records thinking tokens (ids before `</think>`), correctness and text |
 | `score.py`, `score_ifbench.py`, `regrade_math.py` | The registered analysis: paired bootstrap per benchmark, averages, the pass rule |
