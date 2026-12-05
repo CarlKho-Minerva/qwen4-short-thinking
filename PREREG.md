@@ -253,7 +253,7 @@ rule on test set A. Refusal rate on the locked 104 prompts: 96.2% (base 94.2%). 
 five of the six accuracy benchmarks the model is within a point of base while thinking 12% to 33% less, and on HMMT
 February 2026 it is 5.3 points worse. The registered verdict stands: it failed.
 
-## Amendment 5 (2026-12-04, 20:45 PT): what is published, and the uncensored twin
+## Amendment 5 (2026-12-04, 20:31 PT): what is published, and the uncensored twin
 
 Decided after Result 3. Carl Kho, shown all three results, chose to publish the third model anyway with a card
 that says it failed ("Yeah, do it. Do all of them"). So:
@@ -268,4 +268,4 @@ that says it failed ("Yeah, do it. Do all of them"). So:
    claim is made for it. This arm is written down before any generation from it.
 3. A check made after Result 3 and before publishing: `gen.py` silently falls back to string matching when the
    `math_verify` package is missing, and the two boxes that ran HMMT were set up separately. `regrade_math.py`
-   regraded every math row of every arm with `math_verify` required: 0 of 2,376 grades changed.
+   regraded every math row of every arm with `math_verify` required: 0 of 2,256 grades changed.
