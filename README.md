@@ -1,12 +1,10 @@
-# Can you teach Qwen4 to think less? A pre-registered attempt, and three failures
+# I tried to teach Qwen4 to think less. All three models failed.
 
-I tried to make `Qwen/Qwen4-35B-A3B` spend fewer thinking tokens at its default effort without losing accuracy. I
-wrote the test, the settings and a pass rule in [`PREREG.md`](PREREG.md) before measuring anything, froze each model
-with its hash before its test run, and tested three models. All three failed the rule. The base model's own
-`reasoning_effort="low"` setting did as well or better.
+Before I measured anything, I wrote down the test, the settings and what would count as a win in [`PREREG.md`](PREREG.md). I wanted `Qwen/Qwen4-35B-A3B` to spend fewer thinking tokens at its default effort without losing accuracy.
 
-The pass rule: at least 10% fewer thinking tokens on average over three benchmarks, at most 1.5 points of accuracy
-lost on average, and no benchmark down more than 3 points, against the base model at `high`.
+To pass, a model had to use at least 10% fewer thinking tokens on average over three benchmarks, lose at most 1.5 points of accuracy on average, and have no benchmark down more than 3 points, against the base model at `high`.
+
+I froze each model with its hash before testing it. Did any of the three pass? No. The base model's own `reasoning_effort="low"` setting did as well or better.
 
 | Model | Test set | Fewer thinking tokens | Accuracy change, points | Worst benchmark | Rule |
 |---|---|---|---|---|---|
@@ -17,26 +15,24 @@ lost on average, and no benchmark down more than 3 points, against the base mode
 | Base model, `low` instead of `high` | A | 21.6% | -1.1 | -1.3 | meets the numbers |
 | Base model, `low` instead of `high` | B | 22.5% | -1.3 | -1.9 | meets the numbers |
 
-Test set A is GPQA-Diamond, AIME 2026 and a 1,000-question slice of MMLU-Pro. Test set B, registered after A had been
-used twice, is 500 hard SuperGPQA questions, HMMT February 2026 and a second MMLU-Pro slice. Every table with its
-intervals is in `PREREG.md` and the files are in `results/`.
+Test set A contains GPQA-Diamond, AIME 2026 and a 1,000-question slice of MMLU-Pro. By the time I'd used A twice, I needed a fresh test. I registered test set B: 500 hard SuperGPQA questions, HMMT February 2026 and a second MMLU-Pro slice. The tables and their intervals are all in `PREREG.md`. The result files are in `results/`.
 
-The third model is published anyway, with a card that says it failed:
+I published the third model anyway. Its model card says it failed:
 [lowattnspan/Qwen4-35B-A3B-TLDR](https://huggingface.co/lowattnspan/Qwen4-35B-A3B-TLDR) and its uncensored twin
 [lowattnspan/Qwen4-35B-A3B-TLDR-Uncensored](https://huggingface.co/lowattnspan/Qwen4-35B-A3B-TLDR-Uncensored), each
 with a `-GGUF` repo.
 
 ## What I learned
 
-- **A few runaway answers hold most of the thinking.** In the training pool, the 13% of answers that ran past 4,000
-  thinking tokens held 80% of all thinking tokens. Shortening every answer a little attacks the wrong place.
-- **Removing the "second-guessing" direction from the weights made the model think longer.** The training-free
-  edit (`capture.py`, `direction.py`, `edit_ext.py`) lengthened thinking 40 to 70% on practice problems.
-- **Practice problems flattered the first model.** They predicted +0.6 points; the locked test said -3.4.
-- **Adapter strength has a cliff.** On practice problems the tail-trim adapter went from a 9.5% cut at 1.0x to 77%
-  (and 15 points of accuracy lost) at 1.5x.
-- **Compare against the effort setting.** A "thinks less" model should be shown beside the base model at lower
-  effort on the same questions. Here that plain setting was the one to beat, and none of the three beat it.
+In the training pool, the 13% of answers that ran past 4,000 thinking tokens accounted for 80% of all thinking tokens. I think trying to make every answer a little shorter is the wrong way to go about this. Most of the thinking happens in relatively few answers.
+
+I tried removing the "second-guessing" direction from the weights, figuring the model would spend less time second-guessing itself. The training-free edit (`capture.py`, `direction.py`, `edit_ext.py`) made it think 40 to 70% longer on practice problems.
+
+The first model looked good on practice problems. They predicted +0.6 points. The locked test said -3.4.
+
+Turning up the adapter strength was weird. On practice problems, the tail-trim adapter cut thinking by 9.5% at 1.0x and 77% at 1.5x. Of course, by then it had also lost 15 points of accuracy.
+
+There's a comparison I think anyone training a model to think less should make: run the base model at lower effort on the same questions. That's what I needed to beat here. None of the three did.
 
 ## Files
 
@@ -59,6 +55,6 @@ Everything ran on vLLM's `vllm/vllm-openai:qwen4` image on one GPU per run.
 
 ## Credits
 
-Qwen (base model, Apache-2.0). OpenUncensored (the refusal edit used in the uncensored twin, Apache-2.0). The idea of
-a model trained to think less comes from UkisAI's Swift and BottleCap AI's ThinkingCap. This is not a Swift model, it
-uses no UkisAI weights or data, and it is not affiliated with UkisAI.
+The base model is from Qwen (Apache-2.0). The refusal edit in the uncensored twin is from OpenUncensored (Apache-2.0). I got the idea of training a model to think less from UkisAI's Swift and BottleCap AI's ThinkingCap.
+
+This is not a Swift model, it uses no UkisAI weights or data, and it is not affiliated with UkisAI.

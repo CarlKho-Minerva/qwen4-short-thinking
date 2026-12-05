@@ -298,3 +298,9 @@ review is right. Attempts 1 and 3 reduced thinking on their deciding competition
 there. Attempt 2 changed neither by much on AIME. These comparisons do not show which thinking the model needed,
 because an adapter changes more than the length of the thinking. The sentence is left in place above as it was
 written; this note is the correction. No number changes.
+
+## Note (2026-12-05, 01:54 PT): a count in the paper draft was wrong
+
+The paper draft and its announcements said the base model began a line of its thinking with "Hmm" 3,161 times on the
+1,160 practice problems. A recount of the same file gives 3,456, and no counting rule I tried gives 3,161. The paper
+now says 3,456. The count is a description of the practice problems, not a result, and no result changes.

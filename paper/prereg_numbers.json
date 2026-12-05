@@ -55,7 +55,7 @@
     "regradeTotal":    {"tex": "2,256",    "source": "PREREG.md, Amendment 5, item 3"},
 
     "hmmProblems":     {"tex": "1,160",    "source": "n1lab/explainer.md, first paragraph"},
-    "hmmCount":        {"tex": "3,161",    "source": "n1lab/explainer.md, first paragraph"},
+    "hmmCount":        {"tex": "3,456",    "source": "recount 2026-12-05 of out/exploratory_devbase_s0_high.jsonl: lines of thinking (before the closing marker) that start with Hmm; the first draft said 3,161, which no counting rule reproduces"},
 
     "swiftHeadline":   {"tex": "58.3\\%",  "source": "https://www.ukisai.com/news/introducing-swift (headline; the page says it is the GPQA-Diamond median reduction)"},
     "swiftGpqaBase":   {"tex": "88.38\\%", "source": "https://huggingface.co/ukisai/Swift-Qwen3.8-27b (GPQA-Diamond, base at xhigh)"},
