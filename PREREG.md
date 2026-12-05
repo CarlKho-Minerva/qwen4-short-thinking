@@ -179,7 +179,7 @@ model either. Its accuracy conditions held. Refusal rate on the locked 104 promp
 hashes: aime `57d2460b...`, gpqa `1b91e474...`, mmlupro `1ecf4a81...`, ifbench `a7ae2f14...`, refusal `b5b9cad7...`
 (full values in `results/attempt2/SEALED_SHA256SUMS`).
 
-## Amendment 4 (2026-12-04, 18:40 PT): a fresh locked test set B for a third model
+## Amendment 4 (2026-12-04, 18:31 PT): a fresh locked test set B for a third model
 
 Written before any generation on test set B by any model. Test set A has now been used twice, so a third model
 judged on it alone would be a third look. Test set B is new: none of its questions is in test set A, the dev sets
