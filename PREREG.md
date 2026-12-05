@@ -146,7 +146,7 @@ as one. What changes, decided from dev data and the training pool only (no test 
 4. The model card of anything published states that it was the second model evaluated on this test set and links
    Result 1.
 
-## Amendment 3a (2026-12-04, 17:55 PT): the second model is frozen
+## Amendment 3a (2026-12-04, 17:52 PT): the second model is frozen
 
 Written before any test-set generation from this model. Adapter "T": trained by `sft.py` (rank 64, learning rate
 2e-4, 2 epochs, 684 steps, sequences up to 24,000 tokens) on the tail-trim set built by `tail_trim.py` and
@@ -160,3 +160,21 @@ into the base weights at strength 1.0. Arm name in the sealed files: `ours-tail`
 Exploratory, not tested on the locked set: scaling the output rows of six tokens that open a re-check ("Hmm",
 "Wait" and the like) to 0.85 or 0.7 of their size. On dev it moved thinking by a few percent and at 0.7 cost about
 7 points on AIME, so it is dropped.
+
+## Result 2 (2026-12-04, 18:35 PT): ours-tail kept the accuracy and missed the 10% bar
+
+Locked test, ours-tail (adapter T at 1.0) versus base, both at `high` (`results/attempt2/main_tail.json`). This was
+the second model evaluated on this test set.
+
+| Benchmark | Accuracy, base | Accuracy, ours | Difference (95% CI), points | Mean thinking tokens, base to ours | Reduction (95% CI) |
+|---|---|---|---|---|---|
+| GPQA-Diamond | 87.2% | 87.2% | +0.0 (-2.4 to +2.3) | 7,008 to 5,825 | 16.9% (5.1% to 28.2%) |
+| AIME 2026 | 92.5% | 92.9% | +0.4 (-2.1 to +2.9) | 12,537 to 12,413 | 1.0% (-4.9% to 10.6%) |
+| MMLU-Pro | 85.9% | 85.4% | -0.5 (-2.0 to +1.0) | 1,190 to 1,116 | 6.3% (-7.9% to 18.6%) |
+| IFBench (strict) | 45.3% | 42.7% | -2.7 (-7.3 to +2.0) | 7,310 to 6,825 | 6.6% (-0.9% to 13.5%) |
+
+Macro over the three accuracy benchmarks: 8.1% fewer thinking tokens, accuracy -0.0 points, worst benchmark -0.5.
+**The ship rule fails** on the reduction (8.1% where the rule needs 10%), so no efficiency claim is made for this
+model either. Its accuracy conditions held. Refusal rate on the locked 104 prompts: 95.2% (base 94.2%). Sealed file
+hashes: aime `57d2460b...`, gpqa `1b91e474...`, mmlupro `1ecf4a81...`, ifbench `a7ae2f14...`, refusal `b5b9cad7...`
+(full values in `results/attempt2/SEALED_SHA256SUMS`).

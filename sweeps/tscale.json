@@ -1,0 +1,6 @@
+[{"name": "v2_base_high", "ou": false},
+ {"name": "v2_Tx1.5", "ou": false, "loras": [["/root/w/adapters/sft_T/final", 1.5]]},
+ {"name": "v2_Tx2.0", "ou": false, "loras": [["/root/w/adapters/sft_T/final", 2.0]]},
+ {"name": "v2_Tx3.0", "ou": false, "loras": [["/root/w/adapters/sft_T/final", 3.0]]},
+ {"name": "v2_base_low", "ou": false, "effort": "low"},
+ {"name": "v2_Tx2.0_low", "ou": false, "effort": "low", "loras": [["/root/w/adapters/sft_T/final", 2.0]]}]
