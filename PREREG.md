@@ -213,3 +213,25 @@ at 1.0 cut mean thinking 9.5% with accuracy -0.2 points; 1.05, 23.2% and -1.0; 1
 -4.5; 1.5, 77% and -14.8. Result 2 says 1.0 is too weak for the 10% bar and 1.1 already costs more than the 1.5
 points the rule allows on dev, so 1.05 is the one setting between them that was measured. The curve is steep, so
 this is a real bet: the dev estimate has a margin of about a point either way.
+
+## Result 3 (2026-12-04, 19:53 PT): the third model failed the ship rule on test set B
+
+Test set B, first look: tldr (adapter T at 1.05) versus base, both at `high` (`results/attempt3/main_tldr_B.json`).
+
+| Benchmark | Accuracy, base | Accuracy, ours | Difference (95% CI), points | Mean thinking tokens, base to ours | Reduction (95% CI) |
+|---|---|---|---|---|---|
+| SuperGPQA, hard | 63.2% | 62.4% | -0.8 (-2.8 to +1.1) | 9,251 to 7,259 | 21.5% (13.7% to 29.1%) |
+| HMMT Feb 2026 | 87.1% | 81.8% | -5.3 (-9.5 to -1.1) | 20,829 to 18,771 | 9.9% (3.7% to 17.1%) |
+| MMLU-Pro, second slice | 85.1% | 85.2% | +0.1 (-1.4 to +1.6) | 1,298 to 1,087 | 16.2% (2.7% to 28.0%) |
+
+Macro: 15.9% fewer thinking tokens, accuracy -2.0 points, worst benchmark -5.3. **The ship rule fails** on accuracy
+(the average loss is over 1.5 points and HMMT is down more than 3), so no efficiency claim is made for this model.
+
+Base at `low` on the same items, against base at `high` (`results/attempt3/B_base_low_vs_high.json`): 22.5% fewer
+thinking tokens, accuracy -1.3 points, worst benchmark -1.9. Turning the base model's own effort setting down
+meets the numbers of our ship rule on this test set, and none of our three models did. On competition math the
+picture is the same in every attempt: the thinking that our adapters remove is thinking the model needed.
+
+Sealed file hashes for this result: tldr hmmt `8df7bcfe...`, mmlupro `b325105f...`, supergpqa `361809eb...`; base
+high hmmt `bb8ff9a5...`, mmlupro `271bbddb...`, supergpqa `e3e079ca...`; base low hmmt `d9cfd4c3...`, mmlupro
+`8c85d488...`, supergpqa `1be442dd...` (full values in `results/attempt3/SEALED_SHA256SUMS`).

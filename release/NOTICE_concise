@@ -3,8 +3,9 @@ Derived from Qwen/Qwen4-35B-A3B (Copyright Alibaba Cloud, Apache License 2.0),
 revision 849378c8db0d4537b7c6731738147378729d8920.
 
 What changed: a LoRA adapter (rank 64; attention projections and the shared expert of all 40 decoder layers; 250
-weight tensors) trained on the base model's own shortest correct answers was folded into the weights at 1.25x
-strength. No other tensor differs from the base release. Tokenizer, configuration, vision encoder, n-gram table and
-MTP head are unchanged.
+weight tensors) was folded into the weights at 1.05x strength. It was trained on the base model's own high-effort
+answers, with the answers that ran past 4,000 thinking tokens cut at the earliest point where the model already had
+the right answer. No other tensor differs from the base release. Tokenizer, configuration, vision encoder, n-gram
+table and MTP head are unchanged.
 
 This derivative is released under the Apache License 2.0.
