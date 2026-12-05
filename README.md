@@ -50,8 +50,21 @@ There's a comparison I think anyone training a model to think less should make: 
 | `sealed_test.sh`, `sealed_testb.sh` | Run one model on a locked test set |
 | `build_tldr.sh`, `release_build.sh`, `gguf_prep.sh`, `make_card.py`, `upload_tldr.py` | Build and publish the release files and cards |
 | `results/` | Scored comparisons and the hashes of every sealed output file |
+| `tests/` | Checks for the scorer, the graders and the published numbers; no GPU needed |
 
 Everything ran on vLLM's `vllm/vllm-openai:qwen4` image on one GPU per run.
+
+## Check my numbers
+
+You don't need a GPU for this part, only Python 3.12:
+
+```
+python -m unittest discover -s tests
+```
+
+That runs 44 checks in about half a minute. They hold the scoring script to the outputs of the version that scored the study, try the pass rule on each side of each of its three lines, and confirm that the table above and the paper's tables are what the files in `results/` say. The same checks run on every push.
+
+The code is under the Apache-2.0 license, the same as the base model.
 
 ## Credits
 

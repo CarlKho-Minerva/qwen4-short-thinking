@@ -304,3 +304,19 @@ written; this note is the correction. No number changes.
 The paper draft and its announcements said the base model began a line of its thinking with "Hmm" 3,161 times on the
 1,160 practice problems. A recount of the same file gives 3,456, and no counting rule I tried gives 3,161. The paper
 now says 3,456. The count is a description of the practice problems, not a result, and no result changes.
+
+## Note (2026-12-05, 10:20 PT): the scoring script stops on bad input, and its numbers are held in place by tests
+
+`score.py` is the registered analysis, so a change to it belongs in this file. Today's change is to what happens when
+its input is bad. A missing or half-written file, an empty arm, or a benchmark with no shared questions used to end in
+a Python traceback, and now ends with a message and exit code 2. When one arm holds questions or seeds the other
+lacks, the script now says so on stderr (it always scored shared questions only), and `--strict` turns that into an
+error. The marker list is read only for `--refusal`.
+
+The arithmetic was not touched: the bootstrap, its seed, the averages and the ship rule are the same lines as before.
+`tests/test_score.py` checks this by running the script on fixed synthetic rows and comparing its output, byte for
+byte, with what the version at commit `9ab60ab` (the one that scored every result above) printed and wrote for the
+same rows. `tests/test_results.py` checks that every file in `results/` agrees with the rule on its own numbers, that
+the README's table says what those files say, and that the paper's tables are what `paper/make_tables.py` writes from
+them. The sealed outputs themselves were not re-scored, because they are on boxes that have been deleted; their
+hashes are in `results/*/SEALED_SHA256SUMS`. No result changes.

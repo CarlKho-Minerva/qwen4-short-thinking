@@ -1,0 +1,6 @@
+bench              n  acc base  acc ours            diff [95% CI]  think base  think ours       reduction [95% CI]    median b/o
+aime2026          30     0.613     0.600   -0.013 [-0.029,+0.000]        4497        3889    13.5% [6.1%,18.5%]   1358/1123  
+gpqa_diamond      60     0.646     0.633   -0.013 [-0.029,+0.000]        6578        5485    16.6% [12.9%,20.2%]   1695/1404  
+ifbench           40     0.625     0.600   -0.025 [-0.075,+0.000]        3181        2645    16.9% [3.6%,27.5%]    852/765   
+mmlupro          200     0.590     0.560   -0.030 [-0.055,-0.010]        5647        4509    20.2% [15.8%,24.3%]   1564/1194  
+macro over ['gpqa_diamond', 'aime2026', 'mmlupro']: reduction 16.8%, accuracy -0.018, worst benchmark -0.030 -> ship rule FAILS
