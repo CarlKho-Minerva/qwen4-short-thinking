@@ -1,0 +1,3 @@
+[{"name": "v2_mark0.85", "ou": false, "marker_scale": 0.85},
+ {"name": "v2_T1+mark0.85", "ou": false, "marker_scale": 0.85, "loras": [["/root/w/adapters/sft_T1/final", 1.0]]},
+ {"name": "v2_mark0.7", "ou": false, "marker_scale": 0.7}]

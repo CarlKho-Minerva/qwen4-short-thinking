@@ -80,7 +80,14 @@ class EditExt:
         model_dir, wm = self._index()
         comps = spec.get("components", [])
         by_shard = {}
-        for n in self._layer_tensors():
+        names = self._layer_tensors()
+        # 2026-12-04: a "rows" component scales chosen rows of the output head (the tokens that open a re-check),
+        # the weight-only cousin of penalising those tokens in training. The head is reloaded only when one is used
+        # or was used before, so a later spec without it restores the original rows.
+        if any("rows" in c for c in comps) or getattr(EditExt, "_head_touched", False):
+            names = names + ["lm_head.weight"]
+            EditExt._head_touched = True
+        for n in names:
             by_shard.setdefault(wm[n], []).append(n)
         dev = torch.device("cuda", torch.cuda.current_device())
         self._edited = 0
@@ -90,6 +97,13 @@ class EditExt:
                     W = f.get_tensor(n)
                     touched = False
                     for c in comps:
+                        if "rows" in c:
+                            if n == c["rows"]["tensor"]:
+                                W = W.clone()
+                                idx = torch.as_tensor(c["rows"]["ids"], dtype=torch.long)
+                                W[idx] = (W[idx].float() * float(c["rows"]["scale"])).to(W.dtype)
+                                touched = True
+                            continue
                         if "lora_path" in c:
                             # 2026-12-04: a LoRA adapter from sft.py added at a chosen scale, so adapter strength and
                             # blends of adapters can be swept without writing a merged checkpoint each time.

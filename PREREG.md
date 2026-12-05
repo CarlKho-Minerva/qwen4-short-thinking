@@ -145,3 +145,18 @@ as one. What changes, decided from dev data and the training pool only (no test 
    recorded here before its test run.
 4. The model card of anything published states that it was the second model evaluated on this test set and links
    Result 1.
+
+## Amendment 3a (2026-12-04, 17:55 PT): the second model is frozen
+
+Written before any test-set generation from this model. Adapter "T": trained by `sft.py` (rank 64, learning rate
+2e-4, 2 epochs, 684 steps, sequences up to 24,000 tokens) on the tail-trim set built by `tail_trim.py` and
+`combine_tail.py`: 2,780 examples (1,500 anchors kept unchanged, 1,029 long correct answers trimmed, 163 long wrong
+answers trimmed to a point where the forced answer was right three times out of three, 88 long answers kept whole).
+Training set SHA-256 `cea7af026e05cbc336380bc76f808b2cff554a36ed136662431529241edcbf78`. Adapter file
+(`adapter_model.safetensors`) SHA-256 `c24f30cb7db23d71c950ab213f5aa5938ff5a758d8b91b753713bb181c88a8b1`, merged
+into the base weights at strength 1.0. Arm name in the sealed files: `ours-tail`. Primary comparison: ours-tail at
+`high` versus base at `high`; ours-tail at `low` versus base at `low` is secondary.
+
+Exploratory, not tested on the locked set: scaling the output rows of six tokens that open a re-check ("Hmm",
+"Wait" and the like) to 0.85 or 0.7 of their size. On dev it moved thinking by a few percent and at 0.7 cost about
+7 points on AIME, so it is dropped.

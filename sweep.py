@@ -96,6 +96,10 @@ def main():
               worker_extension_cls="edit_ext.EditExt")
     tok = llm.get_tokenizer()
     end_think = tok.convert_tokens_to_ids("</think>")
+    # Tokens that open a re-check step ("Hmm", "Wait", ...), with and without a leading space; single tokens only.
+    marker_ids = sorted({ids[0] for w in ("Hmm", "Wait", "Actually", "Alternatively", "hmm", "wait")
+                         for v in (w, " " + w) for ids in [tok.encode(v, add_special_tokens=False)] if len(ids) == 1})
+    print("marker token ids:", marker_ids, [tok.decode([i]) for i in marker_ids], flush=True)
 
     def greedy():
         # One prompt per call: batch composition changes MoE kernel numerics, which is noise, not a reload bug.
@@ -145,6 +149,9 @@ def main():
             band = list(range(cfg["band"][0], cfg["band"][1] + 1))
             comps.append({"name": f"concise-L{L}", "B": r[:, None], "s": float(cfg["s"]),
                           "tensors": writer_names(index, band)})
+        if cfg.get("marker_scale") is not None:
+            comps.append({"name": f"markers-x{cfg['marker_scale']}",
+                          "rows": {"tensor": "lm_head.weight", "ids": marker_ids, "scale": float(cfg["marker_scale"])}})
         info = apply(comps, name)
         t0 = time.time()
         convs = [[{"role": "user", "content": r["prompt"]}] for r, _ in rows]
