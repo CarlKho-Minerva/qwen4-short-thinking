@@ -19,16 +19,22 @@ from huggingface_hub import HfApi
 ORG = "lowattnspan"
 
 
+def keep(f):
+    """The full-precision GGUF of the language model (113 GB) duplicates the safetensors repo and is not uploaded."""
+    return not f.endswith("-BF16.gguf") or f.startswith("mmproj-")
+
+
 def main():
     name, card, notice, wdir, gdir = sys.argv[1:6]
     api = HfApi(token=os.environ["HF_TOKEN"])
+    up = getattr(api, "upload_large_folder", None) or api.upload_folder  # 2.x dropped the separate large-folder call
     for repo, folder, kind in ((f"{ORG}/{name}", wdir, "weights"), (f"{ORG}/{name}-GGUF", gdir, "gguf")):
         files = api.list_repo_files(repo)
         stale = [f for f in files if f not in (".gitattributes",)]
         text = open(card, encoding="utf-8").read()
         if kind == "gguf":
             listing = "\n".join(f"| `{f}` | {os.path.getsize(os.path.join(folder, f)) / 2**30:.1f} GB |"
-                                for f in sorted(os.listdir(folder)) if f.endswith(".gguf"))
+                                for f in sorted(os.listdir(folder)) if f.endswith(".gguf") and keep(f))
             text = text.replace("library_name: transformers\n", "library_name: gguf\n", 1)
             head, body = text.split("\n# ", 1)
             title, rest = body.split("\n", 1)
@@ -54,13 +60,14 @@ def main():
             api.update_repo_visibility(repo, private=False)
         print(f"{repo}: public", flush=True)
         if kind == "weights":
-            api.upload_large_folder(repo_id=repo, folder_path=folder, repo_type="model",
+            up(repo_id=repo, folder_path=folder, repo_type="model",
                                     ignore_patterns=["*.pt", "MERGE_SUMMARY.json"])
         else:
-            api.upload_large_folder(repo_id=repo, folder_path=folder, repo_type="model",
-                                    allow_patterns=["*.gguf", "SHA256SUMS", "README.md", "NOTICE", "LICENSE"])
+            up(repo_id=repo, folder_path=folder, repo_type="model",
+                                    allow_patterns=["*Q4_K_M.gguf", "*Q8_0.gguf", "mmproj-*.gguf", "SHA256SUMS",
+                                                    "README.md", "NOTICE", "LICENSE"])
         got = set(api.list_repo_files(repo))
-        want = {f for f in os.listdir(folder) if f.endswith((".safetensors", ".gguf"))}
+        want = {f for f in os.listdir(folder) if f.endswith((".safetensors", ".gguf")) and keep(f)}
         missing = sorted(want - got)
         print(f"{repo}: {len(got)} files on the hub, missing {missing}", flush=True)
         if missing:
